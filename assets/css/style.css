@@ -214,6 +214,10 @@ section {
   margin-bottom: 1rem;
 }
 
+.text-main {
+  color: var(--text-main) !important;
+}
+
 .section-title {
   font-size: clamp(28px, 4vw, 48px);
   margin-bottom: 1.5rem;
@@ -343,6 +347,42 @@ section {
     font-size: 0.85rem;
   }
   .navbar-rallyx .utility-btn { width: 36px; height: 36px; }
+}
+
+/* Align utility buttons height with premium buttons in the header */
+@media (min-width: 992px) {
+  .navbar-rallyx .utility-btn {
+    height: 44px;
+    width: 44px;
+  }
+}
+@media (min-width: 1280px) {
+  .navbar-rallyx .utility-btn {
+    height: 50px;
+    width: 50px;
+  }
+  .navbar-rallyx .btn-premium-primary,
+  .navbar-rallyx .btn-premium-outline,
+  .navbar-rallyx .btn-premium-secondary {
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+@media (min-width: 992px) and (max-width: 1279px) {
+  .navbar-rallyx .utility-btn {
+    height: 38px;
+    width: 38px;
+  }
+  .navbar-rallyx .btn-premium-primary,
+  .navbar-rallyx .btn-premium-outline,
+  .navbar-rallyx .btn-premium-secondary {
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 /* Theme / RTL Toggles */
@@ -1085,7 +1125,7 @@ body.home-2-page {
 /* Hero: always shows image with dark overlay */
 body.home-2-page .hero-luxury {
   position: relative;
-  background-image: url('../images/arena_courts.png') !important;
+  background-image: url('../images/home_2_hero.jpg') !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -1135,19 +1175,25 @@ body.home-2-page:not(.dark-mode) .hero-luxury p {
 /* Dark background sections in light mode: flip text to dark */
 body.home-2-page:not(.dark-mode) section.bg-black,
 body.home-2-page:not(.dark-mode) section[style*="background-color: #0b0f19"],
-body.home-2-page:not(.dark-mode) section[style*="background: #0b0f19"] {
+body.home-2-page:not(.dark-mode) section[style*="background: #0b0f19"],
+body.home-2-page:not(.dark-mode) section[style*="background-color: #12050E"],
+body.home-2-page:not(.dark-mode) section[style*="background: #12050E"] {
   background: #F8FAFC !important;
 }
 
 body.home-2-page:not(.dark-mode) section.bg-black .text-white:not([class*="btn-premium"]),
 body.home-2-page:not(.dark-mode) section[style*="background-color: #0b0f19"] .text-white:not([class*="btn-premium"]),
-body.home-2-page:not(.dark-mode) section[style*="background: #0b0f19"] .text-white:not([class*="btn-premium"]) {
+body.home-2-page:not(.dark-mode) section[style*="background: #0b0f19"] .text-white:not([class*="btn-premium"]),
+body.home-2-page:not(.dark-mode) section[style*="background-color: #12050E"] .text-white:not([class*="btn-premium"]),
+body.home-2-page:not(.dark-mode) section[style*="background: #12050E"] .text-white:not([class*="btn-premium"]) {
   color: var(--text-main) !important;
 }
 
 body.home-2-page:not(.dark-mode) section.bg-black .text-white-50:not([class*="btn-premium"]),
 body.home-2-page:not(.dark-mode) section[style*="background-color: #0b0f19"] .text-white-50:not([class*="btn-premium"]),
-body.home-2-page:not(.dark-mode) section[style*="background: #0b0f19"] .text-white-50:not([class*="btn-premium"]) {
+body.home-2-page:not(.dark-mode) section[style*="background: #0b0f19"] .text-white-50:not([class*="btn-premium"]),
+body.home-2-page:not(.dark-mode) section[style*="background-color: #12050E"] .text-white-50:not([class*="btn-premium"]),
+body.home-2-page:not(.dark-mode) section[style*="background: #12050E"] .text-white-50:not([class*="btn-premium"]) {
   color: var(--text-muted) !important;
 }
 
@@ -1205,14 +1251,18 @@ body.home-2-page.dark-mode .home-2-membership .membership-card {
 body.home-2-page .home-2-membership .membership-card.featured {
   border-color: var(--accent) !important;
   background: rgba(204, 255, 0, 0.05) !important;
+  position: relative;
 }
 body.home-2-page.dark-mode .home-2-membership .membership-card.featured {
   background: rgba(204, 255, 0, 0.08) !important;
 }
 body.home-2-page .home-2-membership .membership-card .membership-badge {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 1rem;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0 !important;
+  z-index: 10;
 }
 body.home-2-page:not(.dark-mode) .home-2-membership .membership-card .text-white,
 body.home-2-page:not(.dark-mode) .home-2-membership .membership-card .text-white-50,
@@ -1375,7 +1425,7 @@ body.home-2-page:not(.dark-mode) .home-2-gallery-header .text-white {
   }
   body.services-page section .col-lg-6.reveal-left ul li,
   body.services-page section .col-lg-6.reveal-right ul li {
-    flex-wrap: wrap;
+    flex-wrap: nowrap !important;
     word-break: break-word;
   }
   body.services-page section .col-lg-6.reveal-left .btn-premium-primary,
@@ -1431,5 +1481,44 @@ body.home-2-page:not(.dark-mode) .home-2-gallery-header .text-white {
   }
   .navbar-brand-logo .brand-sub {
     font-size: 8px !important;
+  }
+}
+
+/* Why Choose Us features image height responsiveness */
+.why-choose-us-img {
+  height: 300px; /* Default desktop (1440px+) - increased from 250px */
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  margin-bottom: 1.5rem;
+  border-radius: 16px 16px 0 0;
+  width: 100%;
+}
+
+@media (max-width: 1199.98px) {
+  .why-choose-us-img {
+    height: 250px; /* Laptops (1024px view) */
+  }
+}
+
+@media (max-width: 991.98px) {
+  .why-choose-us-img {
+    height: 500px; /* Tablets (768px view) - increased from 450px */
+  }
+}
+
+@media (max-width: 575.98px) {
+  .why-choose-us-img {
+    height: 220px; /* Mobile (360px view) */
+  }
+}
+
+/* Spacing overrides & scrolling support for table cards on mobile screens */
+@media (max-width: 575.98px) {
+  .glass-card {
+    padding: 1.25rem !important;
+  }
+  .table-responsive table {
+    min-width: 500px !important;
   }
 }
