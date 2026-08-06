@@ -7,6 +7,17 @@ document.addEventListener('DOMContentLoaded', () => {
   initDashboardCharts();
   initStatsCounters();
   initProfileForm();
+  
+  // Re-initialize charts on theme toggle click
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      // Use setTimeout to allow class list to update on body first
+      setTimeout(() => {
+        initDashboardCharts();
+      }, 50);
+    });
+  }
 });
 
 /* ==========================================================================
@@ -60,15 +71,22 @@ function initDashboardNavigation() {
 /* ==========================================================================
    Chart.js Configurations (Radar Performance & Line Sessions Charts)
    ========================================================================== */
+let progressChartInstance = null;
+let sessionsChartInstance = null;
+
 function initDashboardCharts() {
+  const isDark = document.body.classList.contains('dark-mode');
+  const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(53, 11, 36, 0.08)';
+  const labelColor = isDark ? '#FDF2F7' : '#350B24';
+  
   // 1. Venue Selection Radar Chart
   const progressChartEl = document.getElementById('progressChart');
   if (progressChartEl && typeof Chart !== 'undefined') {
-    const isDark = document.body.classList.contains('dark-mode');
-    const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(53, 11, 36, 0.08)';
-    const labelColor = isDark ? '#C5A85A' : '#350B24';
+    if (progressChartInstance) {
+      progressChartInstance.destroy();
+    }
     
-    new Chart(progressChartEl, {
+    progressChartInstance = new Chart(progressChartEl, {
       type: 'radar',
       data: {
         labels: ['Grand Ballroom Setup', 'Boho Decor Styling', 'Catering Plating', 'VIP Lounge Staging', 'Acoustic Clarity', 'Timeline Coordination'],
@@ -79,20 +97,20 @@ function initDashboardCharts() {
           borderColor: '#D4AF37',
           borderWidth: 2,
           pointBackgroundColor: '#D4AF37',
-          pointBorderColor: '#350B24',
-          pointHoverBackgroundColor: '#350B24',
+          pointBorderColor: isDark ? '#160510' : '#350B24',
+          pointHoverBackgroundColor: isDark ? '#160510' : '#350B24',
           pointHoverBorderColor: '#D4AF37'
         }, {
           label: 'Theme Standard Recommendation',
           data: [90, 85, 95, 90, 88, 92],
-          backgroundColor: 'rgba(53, 11, 36, 0.15)',
-          borderColor: '#350B24',
+          backgroundColor: isDark ? 'rgba(197, 167, 184, 0.15)' : 'rgba(53, 11, 36, 0.15)',
+          borderColor: isDark ? '#C5A7B8' : '#350B24',
           borderWidth: 1.5,
           borderDash: [5, 5],
-          pointBackgroundColor: '#350B24',
+          pointBackgroundColor: isDark ? '#C5A7B8' : '#350B24',
           pointBorderColor: '#FFFFFF',
           pointHoverBackgroundColor: '#FFFFFF',
-          pointHoverBorderColor: '#350B24'
+          pointHoverBorderColor: isDark ? '#C5A7B8' : '#350B24'
         }]
       },
       options: {
@@ -140,11 +158,11 @@ function initDashboardCharts() {
   // 2. Monthly Rentals & Tastings Line Chart
   const sessionsChartEl = document.getElementById('sessionsChart');
   if (sessionsChartEl && typeof Chart !== 'undefined') {
-    const isDark = document.body.classList.contains('dark-mode');
-    const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(53, 11, 36, 0.08)';
-    const labelColor = isDark ? '#C5A85A' : '#350B24';
+    if (sessionsChartInstance) {
+      sessionsChartInstance.destroy();
+    }
     
-    new Chart(sessionsChartEl, {
+    sessionsChartInstance = new Chart(sessionsChartEl, {
       type: 'line',
       data: {
         labels: ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
@@ -159,8 +177,8 @@ function initDashboardCharts() {
         }, {
           label: 'Planner Tastings',
           data: [4, 6, 5, 8, 7, 10],
-          borderColor: '#350B24',
-          backgroundColor: 'rgba(53, 11, 36, 0.05)',
+          borderColor: isDark ? '#C5A7B8' : '#350B24',
+          backgroundColor: isDark ? 'rgba(197, 167, 184, 0.05)' : 'rgba(53, 11, 36, 0.05)',
           borderWidth: 2,
           tension: 0.4,
           fill: true
@@ -185,7 +203,7 @@ function initDashboardCharts() {
               color: gridColor
             },
             ticks: {
-              color: labelColor,
+              color: isDark ? '#C5A7B8' : '#350B24',
               font: { family: 'Outfit' }
             }
           },
@@ -194,7 +212,7 @@ function initDashboardCharts() {
               color: gridColor
             },
             ticks: {
-              color: labelColor,
+              color: isDark ? '#C5A7B8' : '#350B24',
               font: { family: 'Outfit' }
             }
           }

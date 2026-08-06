@@ -165,3 +165,9 @@ body.dark-mode .dashboard-sidebar .dashboard-sidebar-link.active {
   background: rgba(212, 175, 55, 0.08);
   font-weight: 600;
 }
+
+/* Ensure text-muted matches custom theme variable in dark mode for WCAG AA compliance */
+body.dark-mode .text-muted,
+[data-bs-theme="dark"] .text-muted {
+  color: var(--text-muted) !important;
+}
