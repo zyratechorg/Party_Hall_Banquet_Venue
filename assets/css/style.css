@@ -1522,3 +1522,9 @@ body.home-2-page:not(.dark-mode) .home-2-gallery-header .text-white {
     min-width: 500px !important;
   }
 }
+
+/* Custom Text Muted Override for Contrast Legibility */
+.text-muted {
+  color: var(--text-muted) !important;
+}
+

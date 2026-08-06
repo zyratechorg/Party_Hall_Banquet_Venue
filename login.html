@@ -164,7 +164,7 @@
     }
 
     /* Small screens customization */
-    @media (max-width: 360px) {
+    @media (max-width: 576px) {
       .auth-card .form-check-label {
         font-size: 11px !important;
       }
@@ -175,18 +175,24 @@
       .auth-card a[href="coming-soon.html"] {
         font-size: 11px !important;
       }
+      .auth-card {
+        margin-top: 60px !important;
+        padding: 2.5rem 1.5rem !important;
+      }
       .auth-toggles {
+        position: absolute !important;
         top: 15px !important;
         right: 15px !important;
         left: auto !important;
         transform: none !important;
         margin: 0 !important;
+        z-index: 1010;
       }
       body {
         display: flex !important;
         flex-direction: column !important;
         justify-content: flex-start !important;
-        padding-top: 60px !important;
+        padding-top: 10px !important;
         padding-bottom: 24px !important;
       }
     }
