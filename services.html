@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -9,7 +9,7 @@
   <title>Party Hall &mdash; Venue Services & Design Packages</title>
   
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A2AB73'><path d='M2 19h20v2H2zm10-17L3 9h4v8h10V9h4L12 2zm3 13H9V9h6v6z'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A2AB73'><path d='M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z M19 3L20 6.5L23.5 7.5L20 8.5L19 12L18 8.5L14.5 7.5L18 6.5L19 3Z'/></svg>">
 
   <!-- Google Fonts - Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
       <a class="navbar-brand navbar-brand-logo" href="index.html">
         <div class="brand-icon">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M2 19h20v2H2zm10-17L3 9h4v8h10V9h4L12 2zm3 13H9V9h6v6z"/>
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z M19 3L20 6.5L23.5 7.5L20 8.5L19 12L18 8.5L14.5 7.5L18 6.5L19 3Z"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -196,7 +196,7 @@
               </div>
               <div class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0 py-2 border-0" style="font-size: 0.9rem;">
                 <span>Sapphire Banquet Hall</span>
-                <span class="text-success small">● Available</span>
+                              <span class="text-success small">● Available</span>
               </div>
             </div>
           </div>
@@ -220,71 +220,75 @@
         </div>
       </div>
 
-      <div class="row g-4">
+      <div class="row g-4 align-items-stretch">
         <!-- Card 1 -->
-        <div class="col-md-6 col-xl-3 reveal">
-          <div class="glass-card p-0 overflow-hidden h-100 d-flex flex-column justify-content-between">
+        <div class="col-md-6 col-xl-3 reveal mt-xl-0">
+          <div class="glass-card p-0 overflow-hidden h-100 d-flex flex-column justify-content-between position-relative hover-lift">
             <div>
-              <div style="height: 180px; background: url('assets/images/decor_classic_gold.png') center/cover no-repeat;"></div>
+              <div class="position-relative" style="height: 180px; background: url('assets/images/decor_classic_gold.png') center/cover no-repeat;">
+                <div class="position-absolute top-0 start-0 m-3"><span class="badge bg-secondary text-dark px-2.5 py-1.5" style="font-weight: 600;">TIER 1</span></div>
+              </div>
               <div class="p-4">
-                <span class="badge mb-3 bg-secondary text-dark">Tier 1</span>
-                <h3 class="h5 mb-3" style="font-weight: 500;">Classic Gold</h3>
-                <p class="small text-muted mb-0">Elegant table linens, standard floral centerpieces, welcoming entryway arch, and warm uplighting.</p>
+                <h3 class="h5 mb-3" style="font-weight: 600;">Classic Gold</h3>
+                <p class="small text-muted mb-0">Elegant table linens, standard floral centerpieces, welcoming entryway arch, and warm uplighting setups.</p>
               </div>
             </div>
             <div class="px-4 pb-4">
-              <a href="?type=decor&level=classic" class="btn-premium-outline w-100 justify-content-center">View Pricing</a>
+              <a href="booking.html?type=decor&level=classic" class="btn-premium-outline w-100 justify-content-center">Select Classic</a>
             </div>
           </div>
         </div>
 
-        <!-- Card 2 -->
-        <div class="col-md-6 col-xl-3 reveal">
-          <div class="glass-card p-0 overflow-hidden h-100 d-flex flex-column justify-content-between">
+        <!-- Card 2 (Staggered) -->
+        <div class="col-md-6 col-xl-3 reveal mt-xl-4">
+          <div class="glass-card p-0 overflow-hidden h-100 d-flex flex-column justify-content-between position-relative hover-lift">
             <div>
-              <div style="height: 180px; background: url('assets/images/decor_boho_chic.png') center/cover no-repeat;"></div>
+              <div class="position-relative" style="height: 180px; background: url('assets/images/decor_boho_chic.png') center/cover no-repeat;">
+                <div class="position-absolute top-0 start-0 m-3"><span class="badge bg-primary text-white px-2.5 py-1.5" style="font-weight: 600;">TIER 2</span></div>
+              </div>
               <div class="p-4">
-                <span class="badge mb-3 bg-primary text-white">Tier 2</span>
-                <h3 class="h5 mb-3" style="font-weight: 500;">Boho-Chic Dream</h3>
-                <p class="small text-muted mb-0">Rustic pampas grass installations, macramé table details, vintage wood centerpieces, and cozy lounge couches.</p>
+                <h3 class="h5 mb-3" style="font-weight: 600;">Boho-Chic Dream</h3>
+                <p class="small text-muted mb-0">Rustic pampas grass installations, macramé details, vintage wood centerpieces, and cozy lounge couches.</p>
               </div>
             </div>
             <div class="px-4 pb-4">
-              <a href="?type=decor&level=boho" class="btn-premium-outline w-100 justify-content-center">View Pricing</a>
+              <a href="booking.html?type=decor&level=boho" class="btn-premium-outline w-100 justify-content-center">Select Boho</a>
             </div>
           </div>
         </div>
 
         <!-- Card 3 -->
-        <div class="col-md-6 col-xl-3 reveal">
-          <div class="glass-card p-0 overflow-hidden h-100 d-flex flex-column justify-content-between" style="border-color: rgba(212,175,55,0.4);">
+        <div class="col-md-6 col-xl-3 reveal mt-xl-0">
+          <div class="glass-card p-0 overflow-hidden h-100 d-flex flex-column justify-content-between position-relative hover-lift" style="border-color: rgba(212,175,55,0.3);">
             <div>
-              <div style="height: 180px; background: url('assets/images/decor_royal_imperial.png') center/cover no-repeat;"></div>
+              <div class="position-relative" style="height: 180px; background: url('assets/images/decor_royal_imperial.png') center/cover no-repeat;">
+                <div class="position-absolute top-0 start-0 m-3"><span class="badge text-dark px-2.5 py-1.5" style="background: var(--accent); font-weight: 600;">TIER 3</span></div>
+              </div>
               <div class="p-4">
-                <span class="badge mb-3 text-dark" style="background: var(--accent);">Tier 3</span>
-                <h3 class="h5 mb-3" style="font-weight: 500;">Royal Imperial</h3>
-                <p class="small text-muted mb-0">Lavish rose runners, crystal candle towers, cascading ceiling flower drapes, and majestic stage backgrounds.</p>
+                <h3 class="h5 mb-3" style="font-weight: 600;">Royal Imperial</h3>
+                <p class="small text-muted mb-0">Lavish rose runners, crystal candle towers, cascading ceiling flower drapes, and majestic stage backdrops.</p>
               </div>
             </div>
             <div class="px-4 pb-4">
-              <a href="?type=decor&level=royal" class="btn-premium-outline w-100 justify-content-center">View Pricing</a>
+              <a href="booking.html?type=decor&level=royal" class="btn-premium-outline w-100 justify-content-center">Select Imperial</a>
             </div>
           </div>
         </div>
 
-        <!-- Card 4 -->
-        <div class="col-md-6 col-xl-3 reveal">
-          <div class="glass-card p-0 overflow-hidden h-100 d-flex flex-column justify-content-between">
+        <!-- Card 4 (Staggered) -->
+        <div class="col-md-6 col-xl-3 reveal mt-xl-4">
+          <div class="glass-card p-0 overflow-hidden h-100 d-flex flex-column justify-content-between position-relative hover-lift">
             <div>
-              <div style="height: 180px; background: url('assets/images/decor_next_gen.png') center/cover no-repeat;"></div>
+              <div class="position-relative" style="height: 180px; background: url('assets/images/decor_next_gen.png') center/cover no-repeat;">
+                <div class="position-absolute top-0 start-0 m-3"><span class="badge bg-dark text-light px-2.5 py-1.5" style="font-weight: 600;">TIER 4</span></div>
+              </div>
               <div class="p-4">
-                <span class="badge mb-3 bg-dark text-light">Tier 4</span>
-                <h3 class="h5 mb-3" style="font-weight: 500;">Next Gen Party</h3>
+                <h3 class="h5 mb-3" style="font-weight: 600;">Next Gen Party</h3>
                 <p class="small text-muted mb-0">Vibrant organic balloon installations, customized neon signs, interactive photo-booths, and glow bars.</p>
               </div>
             </div>
             <div class="px-4 pb-4">
-              <a href="?type=decor&level=nextgen" class="btn-premium-outline w-100 justify-content-center">View Pricing</a>
+              <a href="booking.html?type=decor&level=nextgen" class="btn-premium-outline w-100 justify-content-center">Select Next Gen</a>
             </div>
           </div>
         </div>
@@ -336,58 +340,54 @@
               </div>
             </li>
           </ul>
-          <a href="?type=catering" class="btn-premium-primary">View Catering Packages</a>
+          <a href="booking.html?type=catering" class="btn-premium-primary">View Catering Packages</a>
         </div>
         <div class="col-lg-6 reveal-left">
-          <div class="glass-card bg-opacity-10" style="border: 1.5px solid var(--border-color);">
-            <h3 class="h5 mb-3 d-flex align-items-center gap-2" style="font-weight: 500;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="var(--accent)" class="bi bi-calendar3" viewBox="0 0 16 16">
-                <path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2M1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857z"/>
-                <path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/>
-              </svg>
-              Tasting & Menu Preview Schedule
+          <div class="glass-card p-4 border border-secondary border-opacity-10 shadow-lg">
+            <h3 class="h5 mb-4 d-flex align-items-center gap-2" style="font-weight: 550;">
+              <i class="bi bi-calendar3 text-primary"></i> Tasting & Menu Preview Schedule
             </h3>
             <div class="table-responsive">
-              <table class="table table-sm table-hover mb-0" style="font-size: 0.9rem;">
+              <table class="table table-hover align-middle mb-0" style="font-size: 0.9rem;">
                 <thead>
-                  <tr>
-                    <th> ID</th>
-                    <th>Cuisine Focus</th>
-                    <th>Hall Setup</th>
-                    <th>Status</th>
+                  <tr class="table-light">
+                    <th class="py-2.5 rounded-start">ID</th>
+                    <th class="py-2.5">Cuisine Focus</th>
+                    <th class="py-2.5">Hall Setup</th>
+                    <th class="py-2.5 rounded-end">Status</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>481</td>
+                    <td class="py-2.5">481</td>
                     <td>Plated Filet Mignon & Sea Bass</td>
                     <td>Grand Ballroom</td>
-                    <td><span class="text-success small">Available</span></td>
+                    <td><span class="badge bg-success-subtle text-success py-1 rounded-pill px-2.5" style="font-weight:500;">AVAILABLE</span></td>
                   </tr>
                   <tr>
-                    <td>482</td>
+                    <td class="py-2.5">482</td>
                     <td>Asian & Mediterranean Buffet</td>
                     <td>Orchid Hall</td>
-                    <td><span class="text-danger small">Fully Booked</span></td>
+                    <td><span class="badge bg-danger-subtle text-danger py-1 rounded-pill px-2.5" style="font-weight:500;">FULLY BOOKED</span></td>
                   </tr>
                   <tr>
-                    <td>483</td>
+                    <td class="py-2.5">483</td>
                     <td>Molecular Cocktails & Canapés</td>
                     <td>Sapphire Banquet</td>
-                    <td><span class="text-success small">Available</span></td>
+                    <td><span class="badge bg-success-subtle text-success py-1 rounded-pill px-2.5" style="font-weight:500;">AVAILABLE</span></td>
                   </tr>
                   <tr>
-  <td>484</td>
-  <td>Royal Indian Fusion Feast</td>
-  <td>Emerald Pavilion</td>
-  <td><span class="text-warning small">Limited Slots</span></td>
-</tr>
-<tr>
-  <td>485</td>
-  <td>Premium Sushi & Teppanyaki Experience</td>
-  <td>Crystal Ballroom</td>
-  <td><span class="text-success small">Available</span></td>
-</tr>
+                    <td class="py-2.5">484</td>
+                    <td>Royal Indian Fusion Feast</td>
+                    <td>Emerald Pavilion</td>
+                    <td><span class="badge bg-warning-subtle text-warning py-1 rounded-pill px-2.5" style="font-weight:500;">LIMITED SLOTS</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5">485</td>
+                    <td>Premium Sushi & Teppanyaki Experience</td>
+                    <td>Crystal Ballroom</td>
+                    <td><span class="badge bg-success-subtle text-success py-1 rounded-pill px-2.5" style="font-weight:500;">AVAILABLE</span></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -396,19 +396,13 @@
       </div>
     </div>
   </section>
-
-  <!-- ==========================================================================
-       Footer Section
-       ========================================================================== */ -->
-  <footer class="footer-rallyx">
-    <div class="container">
       <div class="row g-4">
         <!-- Logo and info -->
         <div class="col-lg-4 col-md-6">
           <a class="footer-logo" href="index.html">
             <div class="brand-icon">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M2 19h20v2H2zm10-17L3 9h4v8h10V9h4L12 2zm3 13H9V9h6v6z"/>
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z M19 3L20 6.5L23.5 7.5L20 8.5L19 12L18 8.5L14.5 7.5L18 6.5L19 3Z"/>
               </svg>
             </div>
             <div class="brand-text">

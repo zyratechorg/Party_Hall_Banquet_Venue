@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -9,7 +9,7 @@
   <title>Party Hall &mdash; Luxury Alternative Edition</title>
   
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A2AB73'><path d='M2 19h20v2H2zm10-17L3 9h4v8h10V9h4L12 2zm3 13H9V9h6v6z'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A2AB73'><path d='M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z M19 3L20 6.5L23.5 7.5L20 8.5L19 12L18 8.5L14.5 7.5L18 6.5L19 3Z'/></svg>">
 
   <!-- Google Fonts - Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
       <a class="navbar-brand navbar-brand-logo" href="index.html">
         <div class="brand-icon">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M2 19h20v2H2zm10-17L3 9h4v8h10V9h4L12 2zm3 13H9V9h6v6z"/>
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z M19 3L20 6.5L23.5 7.5L20 8.5L19 12L18 8.5L14.5 7.5L18 6.5L19 3Z"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -145,24 +145,41 @@
         <div class="col-lg-6 reveal-right">
           <div class="glass-card p-4">
             <h3 class="h5 text-white mb-4 d-flex align-items-center gap-2" style="font-weight: 500;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="var(--accent)" class="bi bi-calendar3" viewBox="0 0 16 16">
-                <path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2M1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857z"/>
-                <path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/>
-              </svg>
-              Typical Open House Schedule
+              <i class="bi bi-clock-history text-primary"></i> Typical Open House Schedule
             </h3>
-            <div class="list-group list-group-flush bg-transparent">
-              <div class="list-group-item bg-transparent text-white-50 border-secondary d-flex justify-content-between align-items-center px-0 py-3">
-                <span>Catering Food Tasting Session</span>
-                <span class="badge text-dark bg-warning">11:30 AM</span>
+            <div class="position-relative ps-4" style="border-left: 2px dashed rgba(255, 255, 255, 0.15); margin-left: 10px;">
+              <!-- Timeline Item 1 -->
+              <div class="position-relative mb-4">
+                <div class="position-absolute rounded-circle bg-warning" style="width: 12px; height: 12px; left: -33px; top: 6px; box-shadow: 0 0 10px rgba(251,191,36,0.5);"></div>
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <h5 class="h6 text-white mb-1" style="font-weight: 500;">Catering Food Tasting Session</h5>
+                    <p class="small text-white-50 mb-0">Sample gourmet menus & signature mocktails.</p>
+                  </div>
+                  <span class="badge text-dark bg-warning" style="font-weight: 600;">11:30 AM</span>
+                </div>
               </div>
-              <div class="list-group-item bg-transparent text-white-50 border-secondary d-flex justify-content-between align-items-center px-0 py-3">
-                <span>Imperial Hall Lighting Showcase</span>
-                <span class="badge text-white bg-primary">03:00 PM</span>
+              <!-- Timeline Item 2 -->
+              <div class="position-relative mb-4">
+                <div class="position-absolute rounded-circle bg-primary" style="width: 12px; height: 12px; left: -33px; top: 6px; box-shadow: 0 0 10px rgba(var(--primary-rgb),0.5);"></div>
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <h5 class="h6 text-white mb-1" style="font-weight: 500;">Imperial Hall Lighting Showcase</h5>
+                    <p class="small text-white-50 mb-0">Experience ambient light setups & concert audio.</p>
+                  </div>
+                  <span class="badge text-white bg-primary" style="font-weight: 600;">03:00 PM</span>
+                </div>
               </div>
-              <div class="list-group-item bg-transparent text-white-50 border-secondary d-flex justify-content-between align-items-center px-0 py-3">
-                <span>Consultation Q&A with Coordinators</span>
-                <span class="badge text-dark" style="background: var(--accent);">05:30 PM</span>
+              <!-- Timeline Item 3 -->
+              <div class="position-relative">
+                <div class="position-absolute rounded-circle" style="width: 12px; height: 12px; left: -33px; top: 6px; background: var(--accent); box-shadow: 0 0 10px rgba(249,240,224,0.5);"></div>
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <h5 class="h6 text-white mb-1" style="font-weight: 500;">Consultation Q&A with Coordinators</h5>
+                    <p class="small text-white-50 mb-0">Speak directly with visual planners & venue managers.</p>
+                  </div>
+                  <span class="badge text-dark" style="background: var(--accent); font-weight: 600;">05:30 PM</span>
+                </div>
               </div>
             </div>
           </div>
@@ -174,7 +191,7 @@
   <!-- ==========================================================================
        Section 2: Smart Court Booking System
        ========================================================================== */ -->
-  <section class="py-5" style="background-color: #000000;">
+  <section class="bg-black py-5">
     <div class="container py-5">
       <div class="row align-items-center g-5 flex-lg-row-reverse">
         <div class="col-lg-6 text-start reveal-right">
@@ -185,44 +202,47 @@
         </div>
         <div class="col-lg-6 reveal-left">
           <!-- Calendar Interface Mockup -->
-          <div class="glass-card p-4">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h4 class="h6 text-main mb-0 d-flex align-items-center gap-2" style="font-weight: 500;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="var(--accent)" class="bi bi-calendar3" viewBox="0 0 16 16">
-                  <path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2M1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857z"/>
-                  <path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/>
-                </svg>
-                Date Availability Status
+          <div class="glass-card p-4 border border-secondary border-opacity-10 shadow-lg">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h4 class="h6 text-main mb-0 d-flex align-items-center gap-2" style="font-weight: 600;">
+                <i class="bi bi-calendar-check text-primary"></i> Date Availability Status
               </h4>
-              <span class="small text-success">● Active Server</span>
+              <span class="badge bg-success-subtle text-success d-flex align-items-center gap-1" style="font-size: 0.75rem; font-weight: 600;">
+                <span class="spinner-grow spinner-grow-sm text-success" role="status" style="width: 8px; height: 8px;"></span> Live Grid
+              </span>
             </div>
-            <div class="row g-2 text-center" style="font-size: 0.85rem;">
+            
+            <div class="row g-3 text-center" style="font-size: 0.85rem;">
+              <!-- Slot 1 -->
               <div class="col-6">
-                <div class="p-3 rounded-3 border border-secondary text-main bg-opacity-10 bg-success">
-                  <div class="small">Imperial Ballroom</div>
-                  <strong>Oct 12, 2026</strong>
-                  <div class="text-success small">Available</div>
+                <div class="p-3 rounded-4 border d-flex flex-column gap-2 bg-success bg-opacity-10 border-success border-opacity-25" style="transition: var(--transition-smooth);">
+                  <span class="text-muted small" style="font-weight: 500;">Imperial Ballroom</span>
+                  <strong class="text-main" style="font-size: 0.95rem;">Oct 12, 2026</strong>
+                  <span class="badge bg-success text-white py-1.5 rounded-pill small" style="font-weight: 500; font-size: 0.7rem;">● AVAILABLE</span>
                 </div>
               </div>
+              <!-- Slot 2 -->
               <div class="col-6">
-                <div class="p-3 rounded-3 border border-secondary text-main bg-opacity-10 bg-danger">
-                  <div class="small">Royal Orchid Hall</div>
-                  <strong>Oct 12, 2026</strong>
-                  <div class="text-danger small">Booked</div>
+                <div class="p-3 rounded-4 border d-flex flex-column gap-2 bg-danger bg-opacity-10 border-danger border-opacity-25" style="transition: var(--transition-smooth);">
+                  <span class="text-muted small" style="font-weight: 500;">Royal Orchid Hall</span>
+                  <strong class="text-main" style="font-size: 0.95rem;">Oct 12, 2026</strong>
+                  <span class="badge bg-danger text-white py-1.5 rounded-pill small" style="font-weight: 500; font-size: 0.7rem;">● BOOKED</span>
                 </div>
               </div>
+              <!-- Slot 3 -->
               <div class="col-6">
-                <div class="p-3 rounded-3 border border-secondary text-main bg-opacity-10 bg-success">
-                  <div class="small">Sapphire Banquet</div>
-                  <strong>Oct 12, 2026</strong>
-                  <div class="text-success small">Available</div>
+                <div class="p-3 rounded-4 border d-flex flex-column gap-2 bg-success bg-opacity-10 border-success border-opacity-25" style="transition: var(--transition-smooth);">
+                  <span class="text-muted small" style="font-weight: 500;">Sapphire Banquet</span>
+                  <strong class="text-main" style="font-size: 0.95rem;">Oct 12, 2026</strong>
+                  <span class="badge bg-success text-white py-1.5 rounded-pill small" style="font-weight: 500; font-size: 0.7rem;">● AVAILABLE</span>
                 </div>
               </div>
+              <!-- Slot 4 -->
               <div class="col-6">
-                <div class="p-3 rounded-3 border border-secondary text-main bg-opacity-10 bg-danger">
-                  <div class="small">Imperial Ballroom</div>
-                  <strong>Oct 13, 2026</strong>
-                  <div class="text-danger small">Booked</div>
+                <div class="p-3 rounded-4 border d-flex flex-column gap-2 bg-danger bg-opacity-10 border-danger border-opacity-25" style="transition: var(--transition-smooth);">
+                  <span class="text-muted small" style="font-weight: 500;">Imperial Ballroom</span>
+                  <strong class="text-main" style="font-size: 0.95rem;">Oct 13, 2026</strong>
+                  <span class="badge bg-danger text-white py-1.5 rounded-pill small" style="font-weight: 500; font-size: 0.7rem;">● BOOKED</span>
                 </div>
               </div>
             </div>
@@ -307,12 +327,12 @@
   <!-- ==========================================================================
        Section 4: Gallery Showcase
        ========================================================================== */ -->
-  <section class="py-5" style="background-color: #000000;">
+  <section class="bg-black py-5">
     <div class="container py-5">
       <div class="row align-items-center mb-5 reveal home-2-gallery-header">
         <div class="col-md-6">
           <span class="section-tag">Visual Gallery</span>
-          <h2 class="text-white mb-0" style="font-weight: 500;">Venue Highlights</h2>
+          <h2 class="text-white mb-0 " style="font-weight: 500;">Venue Highlights</h2>
         </div>
         <div class="col-md-6 text-md-end text-start mt-3 mt-md-0">
           <a href="gallery.html" class="btn-premium-outline">View Full Gallery</a>
@@ -359,7 +379,7 @@
           <a class="footer-logo" href="index.html">
             <div class="brand-icon">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M2 19h20v2H2zm10-17L3 9h4v8h10V9h4L12 2zm3 13H9V9h6v6z"/>
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z M19 3L20 6.5L23.5 7.5L20 8.5L19 12L18 8.5L14.5 7.5L18 6.5L19 3Z"/>
               </svg>
             </div>
             <div class="brand-text">

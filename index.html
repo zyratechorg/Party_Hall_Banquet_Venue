@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -9,7 +9,7 @@
   <title>Party Hall &mdash; Premium Banquet & Event Venue</title>
   
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A2AB73'><path d='M2 19h20v2H2zm10-17L3 9h4v8h10V9h4L12 2zm3 13H9V9h6v6z'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A2AB73'><path d='M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z M19 3L20 6.5L23.5 7.5L20 8.5L19 12L18 8.5L14.5 7.5L18 6.5L19 3Z'/></svg>">
 
   <!-- Google Fonts - Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,7 +78,7 @@
       <a class="navbar-brand navbar-brand-logo" href="index.html">
         <div class="brand-icon">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M2 19h20v2H2zm10-17L3 9h4v8h10V9h4L12 2zm3 13H9V9h6v6z"/>
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z M19 3L20 6.5L23.5 7.5L20 8.5L19 12L18 8.5L14.5 7.5L18 6.5L19 3Z"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -247,36 +247,98 @@
       </div>
 
       <div class="row g-4">
+        <!-- Venue 1 -->
         <div class="col-lg-6 reveal-left">
-          <div class="glass-card p-0 overflow-hidden border-0 shadow-lg h-100 d-flex flex-column">
-            <!-- Facility Image -->
-            <div class="position-relative overflow-hidden" style="height: 350px; background: url('assets/images/grand_imperial_ballroom.png') center/cover no-repeat;">
-              <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.65);"></div>
-              <div class="position-absolute top-50 start-50 translate-middle text-white text-center w-100" style="z-index: 2;">
-                <h4 style="font-weight: 550; color: #FFF7EB;">Grand Imperial Ballroom</h4>
-                <p class="small text-white-50 mb-0" style="letter-spacing: 0.3px;">Capacity: 500 Guests | 12,000 Sq Ft</p>
+          <div class="glass-card p-0 overflow-hidden border-0 shadow-lg h-100 d-flex flex-column venue-card-luxury">
+            <!-- Facility Image & Overlay -->
+            <div class="position-relative overflow-hidden group-hover-scale" style="height: 280px; background: url('assets/images/grand_imperial_ballroom.png') center/cover no-repeat;">
+              <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.85));"></div>
+              <div class="position-absolute bottom-0 start-0 w-100 p-4" style="z-index: 2;">
+                <span class="badge bg-warning text-dark mb-2" style="font-weight: 600; letter-spacing: 0.5px;">PREMIUM SPACE</span>
+                <h4 class="text-white mb-0" style="font-weight: 600; font-size: 1.5rem;">Grand Imperial Ballroom</h4>
               </div>
             </div>
-            <div class="p-4 bg-body-tertiary flex-grow-1">
-              <h3 class="h4 mb-3" style="font-weight:500;">Luxury Wedding & Gala Space</h3>
-              <p class="mb-0">Built strictly according to luxury standards. Accommodates up to 500 guests with high 9-meter ceiling clearances, premium crystal chandeliers, custom uplighting, and a private bridal VIP suite.</p>
+            <!-- Details Area -->
+            <div class="p-4 bg-body-tertiary flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <p class="text-muted small mb-4">Built strictly to elite luxury standards. Accommodates grand wedding galas, massive corporate summits, and high-capacity events with state-of-the-art acoustics.</p>
+                <!-- Key Specifications Grid -->
+                <div class="row g-2 mb-4">
+                  <div class="col-6">
+                    <div class="p-2 rounded-3 bg-light-subtle d-flex align-items-center gap-2 border border-secondary border-opacity-10">
+                      <i class="bi bi-people-fill text-primary"></i>
+                      <span class="small">500 Max Guests</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-2 rounded-3 bg-light-subtle d-flex align-items-center gap-2 border border-secondary border-opacity-10">
+                      <i class="bi bi-arrows-fullscreen text-primary"></i>
+                      <span class="small">12,000 Sq Ft</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-2 rounded-3 bg-light-subtle d-flex align-items-center gap-2 border border-secondary border-opacity-10">
+                      <i class="bi bi-arrow-up text-primary"></i>
+                      <span class="small">9m Ceilings</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-2 rounded-3 bg-light-subtle d-flex align-items-center gap-2 border border-secondary border-opacity-10">
+                      <i class="bi bi-gem text-primary"></i>
+                      <span class="small">Bridal VIP Suite</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a href="services.html?venue=imperial" class="btn-premium-outline justify-content-center w-100">Explore Imperial Layouts</a>
             </div>
           </div>
         </div>
 
+        <!-- Venue 2 -->
         <div class="col-lg-6 reveal-right">
-          <div class="glass-card p-0 overflow-hidden border-0 shadow-lg h-100 d-flex flex-column">
-            <!-- Facility Image -->
-            <div class="position-relative overflow-hidden" style="height: 350px; background: url('assets/images/royal_orchid_banquet_hall.png') center/cover no-repeat;">
-              <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.65);"></div>
-              <div class="position-absolute top-50 start-50 translate-middle text-white text-center w-100" style="z-index: 2;">
-                <h4 style="font-weight: 550; color: #FFF7EB;">Royal Orchid Banquet Hall</h4>
-                <p class="small text-white-50 mb-0" style="letter-spacing: 0.3px;">Capacity: 250 Guests | 6,000 Sq Ft</p>
+          <div class="glass-card p-0 overflow-hidden border-0 shadow-lg h-100 d-flex flex-column venue-card-luxury">
+            <!-- Facility Image & Overlay -->
+            <div class="position-relative overflow-hidden group-hover-scale" style="height: 280px; background: url('assets/images/royal_orchid_banquet_hall.png') center/cover no-repeat;">
+              <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.85));"></div>
+              <div class="position-absolute bottom-0 start-0 w-100 p-4" style="z-index: 2;">
+                <span class="badge text-white mb-2" style="background: var(--primary); font-weight: 600; letter-spacing: 0.5px;">BOUTIQUE SPACE</span>
+                <h4 class="text-white mb-0" style="font-weight: 600; font-size: 1.5rem;">Royal Orchid Banquet Hall</h4>
               </div>
             </div>
-            <div class="p-4 bg-body-tertiary flex-grow-1">
-              <h3 class="h4 mb-3" style="font-weight:500;">Boutique & Seminar Space</h3>
-              <p class="mb-0">Designed primarily for business meetings, custom seminars, cocktail receptions, family dinners, and social gatherings. Fully equipped with integrated AV projectors and stage lighting.</p>
+            <!-- Details Area -->
+            <div class="p-4 bg-body-tertiary flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <p class="text-muted small mb-4">An intimate setting tailored for birthdays, social lunches, corporate workshops, and boutique receptions. Built-in modern AV projection screens.</p>
+                <!-- Key Specifications Grid -->
+                <div class="row g-2 mb-4">
+                  <div class="col-6">
+                    <div class="p-2 rounded-3 bg-light-subtle d-flex align-items-center gap-2 border border-secondary border-opacity-10">
+                      <i class="bi bi-people-fill text-primary"></i>
+                      <span class="small">250 Max Guests</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-2 rounded-3 bg-light-subtle d-flex align-items-center gap-2 border border-secondary border-opacity-10">
+                      <i class="bi bi-arrows-fullscreen text-primary"></i>
+                      <span class="small">6,000 Sq Ft</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-2 rounded-3 bg-light-subtle d-flex align-items-center gap-2 border border-secondary border-opacity-10">
+                      <i class="bi bi-arrow-up text-primary"></i>
+                      <span class="small">5m Ceilings</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-2 rounded-3 bg-light-subtle d-flex align-items-center gap-2 border border-secondary border-opacity-10">
+                      <i class="bi bi-projector text-primary"></i>
+                      <span class="small">Integrated AV</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a href="services.html?venue=orchid" class="btn-premium-outline justify-content-center w-100">Explore Orchid Layouts</a>
             </div>
           </div>
         </div>
@@ -364,66 +426,86 @@
         </div>
       </div>
 
-      <div class="row g-4">
+      <div class="row g-4 align-items-stretch">
         <!-- Catering Partners Grid -->
         <div class="col-lg-8 reveal-left">
-          <div class="glass-card p-4">
-            <h3 class="h5 mb-4" style="font-weight:500;">Five-Star Catering Tie-Ups</h3>
-            <div class="table-responsive">
-              <table class="table table-hover align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th scope="col">Caterer</th>
-                    <th scope="col">Service Style</th>
-                    <th scope="col">Specialties</th>
-                    <th scope="col">Cuisine Focus</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong class="text-primary">Royal Plated Culinary</strong></td>
-                    <td>Formal Sit-Down Course</td>
-                    <td>Gourmet Beef Tenderloin & Seabass</td>
-                    <td><span class="badge bg-opacity-10 bg-primary text-primary">French & Italian</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong class="text-primary">Silk Road Banquet</strong></td>
-                    <td>Luxury Grand Buffet</td>
-                    <td>Artisanal Carving & Meze Stations</td>
-                    <td><span class="badge bg-opacity-10 bg-primary text-primary">Asian & Mediterranean</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong class="text-primary">Golden Hearth Kitchens</strong></td>
-                    <td>Interactive Live Stations</td>
-                    <td>Canapés, Sliders & Flambé Desserts</td>
-                    <td><span class="badge bg-opacity-10 bg-primary text-primary">Global Fusion</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Platinum Mixology</strong></td>
-                    <td>Open Bar & Craft Cocktails</td>
-                    <td>Signature Syrups & Molecular Drinks</td>
-                    <td><span class="badge bg-opacity-10 bg-secondary text-secondary">Premium Mixology</span></td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="glass-card p-4 h-100 border border-secondary border-opacity-10 d-flex flex-column justify-content-between">
+            <div>
+              <h3 class="h5 mb-4 d-flex align-items-center gap-2" style="font-weight:550;">
+                <i class="bi bi-egg-fried text-primary"></i> Five-Star Catering Partners
+              </h3>
+              <div class="table-responsive">
+                <table class="table align-middle table-hover mb-0" style="font-size: 0.95rem;">
+                  <thead>
+                    <tr class="table-light">
+                      <th scope="col" class="py-3 ps-3 rounded-start">Caterer</th>
+                      <th scope="col" class="py-3">Service Style</th>
+                      <th scope="col" class="py-3">Specialties</th>
+                      <th scope="col" class="py-3 rounded-end">Cuisine Focus</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="py-3 ps-3"><strong class="text-primary" style="font-weight: 600;">Royal Plated Culinary</strong></td>
+                      <td>Formal Sit-Down Course</td>
+                      <td class="text-muted small">Gourmet Beef Tenderloin & Seabass</td>
+                      <td><span class="badge text-primary" style="background: rgba(162, 171, 115, 0.15); font-weight: 500;">French & Italian</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 ps-3"><strong class="text-primary" style="font-weight: 600;">Silk Road Banquet</strong></td>
+                      <td>Luxury Grand Buffet</td>
+                      <td class="text-muted small">Artisanal Carving & Meze Stations</td>
+                      <td><span class="badge text-primary" style="background: rgba(162, 171, 115, 0.15); font-weight: 500;">Asian & Mediterranean</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 ps-3"><strong class="text-primary" style="font-weight: 600;">Golden Hearth Kitchens</strong></td>
+                      <td>Interactive Live Stations</td>
+                      <td class="text-muted small">Canapés, Sliders & Flambé Desserts</td>
+                      <td><span class="badge text-primary" style="background: rgba(162, 171, 115, 0.15); font-weight: 500;">Global Fusion</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 ps-3"><strong class="text-dark" style="font-weight: 600;">Platinum Mixology</strong></td>
+                      <td>Open Bar & Cocktails</td>
+                      <td class="text-muted small">Molecular Drinks & Craft Infusions</td>
+                      <td><span class="badge bg-secondary-subtle text-secondary" style="font-weight: 500;">Premium Mixology</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Call to Registration / Open House -->
         <div class="col-lg-4 reveal-right">
-          <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between bg-primary text-white" style="background: linear-gradient(135deg, var(--primary) 0%, #D4AF37 100%) !important;">
+          <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, #1b2614 0%, #3e4a2a 100%) !important; border: 1px solid rgba(212,175,55,0.2) !important;">
+            <!-- Golden Glow effect -->
+            <div class="position-absolute" style="width: 150px; height: 150px; background: rgba(212,175,55,0.15); filter: blur(50px); top: -20px; right: -20px; border-radius: 50%;"></div>
+            
             <div>
-              <span class="badge mb-3 text-dark bg-warning" style="font-weight: 500;">Next Showcase Event</span>
-              <h3 class="h4 text-white mb-3" style="font-weight:500;">Venue Tasting Open House</h3>
-              <p class="text-white-50 small mb-4">Registration closes in exactly 4 days. Sample caterer delicacies, view ballroom decor setups, and speak directly with event designers.</p>
-              <ul class="list-unstyled text-white-50 small mb-4">
-                <li class="mb-2"><i class="bi bi-calendar3 me-2"></i> <strong>Date:</strong> July 12-14, 2026</li>
-                <li class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i> <strong>Venue:</strong> Grand Imperial Ballroom</li>
-                <li><i class="bi bi-award-fill me-2"></i> <strong>Organized by:</strong> Party Hall Event Team</li>
-              </ul>
+              <span class="badge mb-3 text-dark bg-warning" style="font-weight: 600; font-size: 0.75rem; letter-spacing: 0.5px;">EXCULSIVE SHOWCASE</span>
+              <h3 class="h4 text-white mb-3" style="font-weight:550; font-family: var(--font-sans);">Venue Tasting Open House</h3>
+              <p class="text-white-50 small mb-4">Sample caterer delicacies, view ballroom decor setups, and speak directly with event designers. Limited spots left.</p>
+              
+              <!-- Timeline Specs -->
+              <div class="d-flex flex-column gap-3 mb-4">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="d-flex justify-content-center align-items-center rounded-circle" style="width: 32px; height: 32px; background: rgba(255,255,255,0.1);"><i class="bi bi-calendar3 text-warning"></i></div>
+                  <div class="small">
+                    <span class="text-white-50 d-block" style="font-size: 0.75rem;">DATE</span>
+                    <strong>July 12-14, 2026</strong>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <div class="d-flex justify-content-center align-items-center rounded-circle" style="width: 32px; height: 32px; background: rgba(255,255,255,0.1);"><i class="bi bi-geo-alt-fill text-warning"></i></div>
+                  <div class="small">
+                    <span class="text-white-50 d-block" style="font-size: 0.75rem;">LOCATION</span>
+                    <strong>Grand Imperial Ballroom</strong>
+                  </div>
+                </div>
+              </div>
             </div>
-            <a href="?type=showcase" class="btn-premium-secondary w-100 justify-content-center">Register For Open House <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg></a>
+            <a href="booking.html?type=showcase" class="btn-premium-secondary w-100 justify-content-center text-dark" style="background: #FFF7EB; border-color: #FFF7EB;">Register For Open House <i class="bi bi-arrow-right ms-2"></i></a>
           </div>
         </div>
       </div>
@@ -516,7 +598,7 @@
           <a class="footer-logo" href="index.html">
             <div class="brand-icon">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M2 19h20v2H2zm10-17L3 9h4v8h10V9h4L12 2zm3 13H9V9h6v6z"/>
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z M19 3L20 6.5L23.5 7.5L20 8.5L19 12L18 8.5L14.5 7.5L18 6.5L19 3Z"/>
               </svg>
             </div>
             <div class="brand-text">

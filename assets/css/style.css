@@ -99,9 +99,33 @@ a {
 
 .glass-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(0, 82, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(162, 171, 115, 0.15);
   border-color: rgba(var(--electric-blue-rgb), 0.25);
 }
+
+/* Fix low-contrast cream text/icons on light cards and list elements in light mode */
+body:not(.dark-mode) .glass-card [style*="color: var(--accent)"],
+body:not(.dark-mode) .list-unstyled [style*="color: var(--accent)"],
+body:not(.dark-mode) .list-group [style*="color: var(--accent)"],
+body:not(.dark-mode) .calendar-day [style*="color: var(--accent)"],
+body:not(.dark-mode) .offcanvas [style*="color: var(--accent)"] {
+  color: #636b3b !important;
+}
+
+/* Fix all glass-cards on bg-light-subtle backgrounds in light mode */
+body:not(.dark-mode) .bg-light-subtle .glass-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(162, 171, 115, 0.18) !important;
+  box-shadow: 0 10px 30px rgba(162, 171, 115, 0.06) !important;
+}
+
+body:not(.dark-mode) .bg-light-subtle .glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(162, 171, 115, 0.12) !important;
+  border-color: rgba(162, 171, 115, 0.3) !important;
+}
+
+
 
 /* Premium Buttons */
 .btn-premium-primary {
@@ -205,13 +229,18 @@ section {
 }
 
 .section-tag {
-  color: var(--electric-blue);
+  color: #636b3b; /* Darker Sage Green for high contrast in light mode (WCAG AAA) */
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-weight: 600;
   display: block;
   margin-bottom: 1rem;
+}
+
+body.dark-mode .section-tag,
+[data-bs-theme="dark"] .section-tag {
+  color: var(--accent) !important;
 }
 
 .text-main {
@@ -929,10 +958,25 @@ section {
    Home 1 — Testimonials / Player Feedback
    ========================================================================== */
 .testimonial-card {
-  border-left: 4px solid var(--accent) !important;
+  border-left: 4px solid var(--primary) !important; /* Sage Green instead of Cream for visible border */
   border-radius: 16px;
   position: relative;
   overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+/* Light mode override for high contrast */
+body:not(.dark-mode) .testimonial-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(162, 171, 115, 0.18) !important;
+  border-left: 4px solid var(--primary) !important;
+  box-shadow: 0 10px 30px rgba(162, 171, 115, 0.06) !important;
+}
+
+body:not(.dark-mode) .testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(162, 171, 115, 0.12) !important;
+  border-color: rgba(162, 171, 115, 0.3) !important;
 }
 
 .testimonial-card::before {
@@ -941,25 +985,34 @@ section {
   top: -10px;
   right: 20px;
   font-size: 120px;
-  color: rgba(0, 82, 255, 0.06);
+  color: rgba(162, 171, 115, 0.15) !important; /* Thematic Sage Green instead of blue */
   font-family: Georgia, serif;
   line-height: 1;
   pointer-events: none;
 }
 
+body.dark-mode .testimonial-card::before,
+[data-bs-theme="dark"] .testimonial-card::before {
+  color: rgba(162, 171, 115, 0.08) !important;
+}
+
 .testimonial-quote {
   font-family: var(--font-sans) !important;
   font-style: italic;
-  font-size: 1rem !important;
+  font-size: 1.05rem !important;
   line-height: 1.75;
-  color: var(--text-muted) !important;
+  color: #1a1a1a !important; /* Darker, high-contrast text in light mode */
   font-weight: 400;
   letter-spacing: 0.01em;
 }
 
 [data-bs-theme="dark"] .testimonial-quote,
 body.dark-mode .testimonial-quote {
-  color: rgba(248, 250, 252, 0.72) !important;
+  color: rgba(248, 250, 252, 0.85) !important; /* Brighter in dark mode */
+}
+
+body:not(.dark-mode) .testimonial-card small.text-muted {
+  color: #555555 !important; /* Darker subtext in light mode for readability */
 }
 
 .testimonial-header { text-align: left; }
