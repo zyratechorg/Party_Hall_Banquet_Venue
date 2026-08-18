@@ -4,18 +4,18 @@
 
 /* Overrides root variables when dark-mode class is active on body */
 body.dark-mode, [data-bs-theme="dark"] {
-  --bg-main: #160510;          /* Midnight Burgundy Velvet */
-  --bg-card: rgba(28, 10, 21, 0.6);
-  --bg-navbar: rgba(22, 5, 16, 0.85);
+  --bg-main: #000000;          /* Pure Black */
+  --bg-card: rgba(30, 30, 30, 0.65);
+  --bg-navbar: rgba(0, 0, 0, 0.85);
   --border-color: rgba(255, 255, 255, 0.08);
-  --text-main: #FDF2F7;        /* Soft Rose Cream */
-  --text-muted: #C5A7B8;       /* Soft Muted Mauve */
-  --accent: #D4AF37;           /* Rich Gold */
-  --accent-rgb: 212, 175, 55;
-  --electric-blue: #E5C58A;    /* Champagne Glow */
-  --electric-blue-rgb: 229, 197, 138;
+  --text-main: #FFF7EB;        /* Warm Cream */
+  --text-muted: #F9F0E0;       /* Soft Cream */
+  --accent: #A2AB73;           /* Sage Green */
+  --accent-rgb: 162, 171, 115;
+  --electric-blue: #A2AB73;    /* Sage Green */
+  --electric-blue-rgb: 162, 171, 115;
   --glass-border: 1px solid rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 8px 32px 0 rgba(212, 175, 55, 0.06);
+  --glass-shadow: 0 8px 32px 0 rgba(162, 171, 115, 0.06);
   
   /* Brighten text colors slightly for high contrast */
   color-scheme: dark;
@@ -71,7 +71,7 @@ body.dark-mode .calendar-day {
 
 body.dark-mode .calendar-day.active {
   background: var(--accent);
-  color: #160510;
+  color: #000000; /* Black text on active background */
 }
 
 body.dark-mode .calendar-day.disabled {
@@ -94,14 +94,14 @@ body.dark-mode .slot-card.available {
 
 body.dark-mode .slot-card.selected {
   background: var(--accent);
-  color: #160510;
+  color: #000000; /* Black text on active background */
   border-color: var(--accent);
 }
 
 /* Modal and Offcanvas adjustments */
 body.dark-mode .modal-content,
 body.dark-mode .offcanvas {
-  background-color: #12050E;
+  background-color: #000000;
   border-color: rgba(255, 255, 255, 0.06);
   color: var(--text-main);
 }
@@ -129,12 +129,12 @@ body.dark-mode .nav-tabs .nav-link.active {
 
 /* Scrollbar styling in dark mode */
 body.dark-mode::-webkit-scrollbar-track {
-  background: #12050E;
+  background: #000000;
 }
 
 body.dark-mode::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.1);
-  border: 3px solid #12050E;
+  border: 3px solid #000000;
 }
 
 body.dark-mode::-webkit-scrollbar-thumb:hover {
@@ -170,4 +170,11 @@ body.dark-mode .dashboard-sidebar .dashboard-sidebar-link.active {
 body.dark-mode .text-muted,
 [data-bs-theme="dark"] .text-muted {
   color: var(--text-muted) !important;
+}
+
+body.dark-mode .bg-section-subtle,
+body.dark-mode .bg-light-subtle,
+[data-bs-theme="dark"] .bg-section-subtle,
+[data-bs-theme="dark"] .bg-light-subtle {
+  background-color: #000000 !important;
 }
