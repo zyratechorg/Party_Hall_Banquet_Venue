@@ -178,3 +178,36 @@ body.dark-mode .bg-light-subtle,
 [data-bs-theme="dark"] .bg-light-subtle {
   background-color: #000000 !important;
 }
+
+/* Plan Your Event Section Custom Styling in Dark Mode */
+body.dark-mode .section-plan-event {
+  background: radial-gradient(circle at 80% 20%, rgba(212,175,55,0.15), #111e0a 60%) !important;
+  color: var(--text-main) !important;
+}
+body.dark-mode .section-plan-event h2 {
+  color: var(--text-main) !important;
+}
+body.dark-mode .section-plan-event p {
+  color: var(--text-muted) !important;
+}
+body.dark-mode .section-plan-event .btn-home1-contrast {
+  color: var(--text-main) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+body.dark-mode .section-plan-event .btn-home1-contrast:hover {
+  background: var(--text-main) !important;
+  color: var(--bg-main) !important;
+  border-color: var(--text-main) !important;
+}
+
+/* About Page CTA Card Styling in Dark Mode */
+body.dark-mode .section-cta-card {
+  background: linear-gradient(135deg, #1b2614 0%, #050803 100%) !important;
+  color: var(--text-main) !important;
+}
+body.dark-mode .section-cta-card h3 {
+  color: var(--text-main) !important;
+}
+body.dark-mode .section-cta-card p {
+  color: var(--text-muted) !important;
+}

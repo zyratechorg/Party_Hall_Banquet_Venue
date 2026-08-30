@@ -297,7 +297,7 @@ body.dark-mode .section-tag,
 .navbar-brand-logo .brand-icon {
   width: 34px;
   height: 34px;
-  background: linear-gradient(135deg, var(--electric-blue), var(--accent));
+  background: linear-gradient(135deg, var(--primary), #4e5a37);
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -877,13 +877,17 @@ body.dark-mode .section-tag,
 .hero-classic-content { position: relative; z-index: 2; }
 
 .hero-classic .headline {
-  font-size: clamp(45px, 8vw, 90px);
+  font-size: clamp(36px, 5vw, 60px);
   color: var(--text-light);
   line-height: 1.05;
   margin-bottom: 2rem;
 }
 
 .hero-classic .headline span { color: var(--accent); }
+
+.hero-classic .section-tag {
+  color: var(--accent) !important;
+}
 
 .hero-classic .desc {
   font-size: clamp(16px, 2.5vw, 20px);
@@ -1037,10 +1041,9 @@ body:not(.dark-mode) .testimonial-card small.text-muted {
 /* Shared base hero styles */
 .page-hero {
   position: relative;
-  padding-top: var(--header-height);
+  padding-top: calc(var(--header-height) + 36px);
+  padding-bottom: 36px;
   overflow: hidden;
-  display: flex;
-  align-items: center;
 }
 
 .page-hero-overlay {
@@ -1061,7 +1064,7 @@ body:not(.dark-mode) .testimonial-card small.text-muted {
   background-color: var(--primary);
 }
 .about-hero .page-hero-content {
-  padding: 80px 0 60px;
+  padding: 0;
 }
 
 /* ── Services Hero ── */
@@ -1069,7 +1072,7 @@ body:not(.dark-mode) .testimonial-card small.text-muted {
   background-color: var(--primary);
 }
 .services-hero .page-hero-content {
-  padding: 80px 0 60px;
+  padding: 0;
 }
 
 /* ── Gallery Hero ── */
@@ -1077,7 +1080,7 @@ body:not(.dark-mode) .testimonial-card small.text-muted {
   background-color: var(--primary);
 }
 .gallery-hero .page-hero-content {
-  padding: 70px 0 50px;
+  padding: 0;
 }
 
 /* ── Contact Hero ── */
@@ -1085,12 +1088,12 @@ body:not(.dark-mode) .testimonial-card small.text-muted {
   background-color: var(--primary);
 }
 .contact-hero .page-hero-content {
-  padding: 70px 0 50px;
+  padding: 0;
 }
 
 /* ── Responsive Heights and Background Splits ── */
 .about-hero, .services-hero, .gallery-hero, .contact-hero {
-  min-height: 380px;
+  min-height: auto;
 }
 
 /* 360px and below mobile: prevent images from touching borders */
@@ -1106,8 +1109,8 @@ body:not(.dark-mode) .testimonial-card small.text-muted {
 /* 768px breakpoint: height increase for all pages' hero images */
 @media (min-width: 768px) {
   .page-hero img {
-    height: 480px !important;
-    max-height: 480px !important;
+    height: 340px !important;
+    max-height: 340px !important;
   }
 }
 
@@ -1120,7 +1123,7 @@ body:not(.dark-mode) .testimonial-card small.text-muted {
 /* 1024px and 1440px breakpoint: height increase and clear background image to split layout */
 @media (min-width: 1024px) {
   .about-hero, .services-hero, .gallery-hero, .contact-hero {
-    min-height: 520px;
+    min-height: auto;
     background-image: none !important;
     background-color: var(--primary) !important;
   }
@@ -1153,7 +1156,7 @@ body:not(.dark-mode) .testimonial-card small.text-muted {
 
 @media (min-width: 1440px) {
   .about-hero, .services-hero, .gallery-hero, .contact-hero {
-    min-height: 600px;
+    min-height: auto;
   }
 }
 
@@ -1286,7 +1289,7 @@ body.home-2-page.dark-mode section[style*="background: #0b0f19"] {
 }
 
 body.home-2-page.dark-mode .hero-luxury-overlay {
-  background: linear-gradient(180deg, rgba(var(--primary-rgb), 0.65) 0%, rgba(var(--primary-rgb), 0.9) 100%) !important;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.9) 100%) !important;
 }
 
 body.home-2-page.dark-mode .glass-card {
@@ -1369,7 +1372,7 @@ body.home-2-page:not(.dark-mode) .home-2-gallery-header .text-white {
   justify-content: center;
   font-weight: 700;
   font-size: 0.8rem;
-  color: var(--primary);
+  color: #1b2614;
   flex-shrink: 0;
 }
 
@@ -1606,5 +1609,68 @@ body.home-2-page:not(.dark-mode) .home-2-gallery-header .text-white {
 }
 .border-secondary {
   border-color: var(--accent) !important;
+}
+
+/* Plan Your Event Section Custom Styling for Legibility */
+.section-plan-event {
+  background: radial-gradient(circle at 80% 20%, rgba(212,175,55,0.15), var(--primary) 60%) !important;
+  padding: 120px 0;
+  color: #1b2614 !important;
+}
+.section-plan-event h2 {
+  color: #1b2614 !important;
+}
+.section-plan-event p {
+  color: rgba(27, 38, 20, 0.82) !important;
+}
+.section-plan-event .btn-home1-contrast {
+  color: #1b2614 !important;
+  border-color: rgba(27, 38, 20, 0.4) !important;
+}
+.section-plan-event .btn-home1-contrast:hover {
+  background: #1b2614 !important;
+  color: #FFF7EB !important;
+  border-color: #1b2614 !important;
+}
+
+/* About Page planning card styling */
+.section-cta-card {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%) !important;
+  color: #1b2614 !important;
+}
+.section-cta-card h3 {
+  color: #1b2614 !important;
+}
+.section-cta-card p {
+  color: rgba(27, 38, 20, 0.82) !important;
+}
+
+/* Premium Glassmorphic Accordion Overrides */
+.accordion-item {
+  background: transparent !important;
+  border: none !important;
+}
+.accordion-button {
+  background: transparent !important;
+  color: var(--text-main) !important;
+  box-shadow: none !important;
+  transition: all 0.3s ease;
+}
+.accordion-button:not(.collapsed) {
+  background-color: transparent !important;
+  color: var(--primary) !important;
+  box-shadow: none !important;
+}
+.accordion-button::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23636b3b'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+  background-size: 1.25rem !important;
+  transition: transform 0.3s ease !important;
+}
+body.dark-mode .accordion-button::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23FFF7EB'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+}
+.accordion-body {
+  color: var(--text-muted) !important;
+  line-height: 1.6;
 }
 

@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -7,7 +7,7 @@
   <title>Party Hall &mdash; Client Control Center</title>
   
   <!-- Favicon -->
-  <link class="brand-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A2AB73'><path d='M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z M19 3L20 6.5L23.5 7.5L20 8.5L19 12L18 8.5L14.5 7.5L18 6.5L19 3Z'/></svg>">
+  <link class="brand-favicon" rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 
   <!-- Google Fonts - Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,14 +77,24 @@
     }
     .dashboard-sidebar .dashboard-sidebar-link:hover, 
     .dashboard-sidebar .dashboard-sidebar-link.active {
+      color: var(--primary);
+      background: rgba(162, 171, 115, 0.12);
+      border-left-color: var(--primary);
+    }
+    body.dark-mode .dashboard-sidebar .dashboard-sidebar-link:hover, 
+    body.dark-mode .dashboard-sidebar .dashboard-sidebar-link.active {
       color: var(--accent);
-      background: rgba(53, 11, 36, 0.07);
+      background: rgba(212, 175, 55, 0.06);
       border-left-color: var(--accent);
     }
     .dashboard-sidebar .dashboard-sidebar-link.active {
-      color: var(--accent);
-      background: rgba(53, 11, 36, 0.1);
+      color: var(--primary);
+      background: rgba(162, 171, 115, 0.18);
       font-weight: 600;
+    }
+    body.dark-mode .dashboard-sidebar .dashboard-sidebar-link.active {
+      color: var(--accent);
+      background: rgba(212, 175, 55, 0.08);
     }
 
     /* Offcanvas Sidebar Links */
@@ -93,8 +103,14 @@
     }
     .offcanvas .dashboard-sidebar-link:hover, 
     .offcanvas .dashboard-sidebar-link.active {
+      color: var(--primary);
+      background: rgba(162, 171, 115, 0.12);
+      border-left-color: var(--primary);
+    }
+    body.dark-mode .offcanvas .dashboard-sidebar-link:hover, 
+    body.dark-mode .offcanvas .dashboard-sidebar-link.active {
       color: var(--accent);
-      background: rgba(53, 11, 36, 0.07);
+      background: rgba(212, 175, 55, 0.06);
       border-left-color: var(--accent);
     }
     

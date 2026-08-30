@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -9,7 +9,7 @@
   <title>Party Hall &mdash; Event Gallery & Venue Showcase</title>
   
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A2AB73'><path d='M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z M19 3L20 6.5L23.5 7.5L20 8.5L19 12L18 8.5L14.5 7.5L18 6.5L19 3Z'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 
   <!-- Google Fonts - Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,7 +188,7 @@
           <p class="mx-auto mx-lg-0" style="max-width: 600px; color: rgba(255,255,255,0.85);">Filter highlights by banquet halls, custom decoration themes, catering setups, and social celebrations.</p>
         </div>
         <div class="col-lg-6 reveal text-center mt-4 mt-lg-0">
-          <img src="https://mybestvenue-s3-bucket.s3.amazonaws.com/vendors/portfolio/234a614f_best-banquet-hall-elegant-decor.webp" alt="Gallery Party Hall" class="img-fluid rounded-4 shadow-lg border border-white border-opacity-10" style="max-height: 420px; width: 100%; object-fit: cover;">
+          <img src="https://mybestvenue-s3-bucket.s3.amazonaws.com/vendors/portfolio/234a614f_best-banquet-hall-elegant-decor.webp" alt="Gallery Party Hall" class="img-fluid rounded-4 shadow-lg border border-white border-opacity-10" style="max-height: 300px; width: 100%; object-fit: cover;">
         </div>
       </div>
     </div>
@@ -203,10 +203,10 @@
       <!-- Categories Filter Controls -->
       <div class="d-flex justify-content-center gap-2 mb-5 flex-wrap reveal">
         <button class="filter-btn active" onclick="filterGallery(this, 'all')">All Moments</button>
-        <button class="filter-btn" onclick="filterGallery(this, 'halls')">Banquet Halls</button>
-        <button class="filter-btn" onclick="filterGallery(this, 'decor')">Decor Themes</button>
-        <button class="filter-btn" onclick="filterGallery(this, 'catering')">Catering Spreads</button>
-        <button class="filter-btn" onclick="filterGallery(this, 'social')">Social Events</button>
+        <button class="filter-btn" onclick="filterGallery(this, 'all')">Banquet Halls</button>
+        <button class="filter-btn" onclick="filterGallery(this, 'all')">Decor Themes</button>
+        <button class="filter-btn" onclick="filterGallery(this, 'all')">Catering Spreads</button>
+        <button class="filter-btn" onclick="filterGallery(this, 'all')">Social Events</button>
       </div>
 
       <!-- Gallery Grid -->
@@ -214,7 +214,7 @@
         <!-- Item 1 -->
         <div class="col-lg-4 col-md-6 gallery-card reveal" data-category="halls">
           <div class="gallery-item" onclick="openLightbox(this, 'Imperial Ballroom - Banquet setup', 'halls')">
-            <img src="assets/images/arena_courts.png" alt="Grand Imperial Ballroom Setup" class="gallery-item-img">
+            <img src="https://image-tc.galaxy.tf/wijpeg-aogzae0r2k8i63gjl0lhjq1vh/dsc01020-test.jpg?width=800" alt="Grand Imperial Ballroom Setup" class="gallery-item-img">
             <div class="gallery-overlay">
               <h4 class="h5 text-white mb-1" style="font-weight: 500;">Imperial Ballroom Setup</h4>
               <p class="small text-white-50 mb-0">Elegant gold Chiavari chairs & rounds</p>
@@ -276,6 +276,102 @@
             </div>
           </div>
         </div>
+
+<!-- Item 7 -->
+<div class="col-lg-4 col-md-6 gallery-card reveal" data-category="catering">
+  <div class="gallery-item" onclick="openLightbox(this, 'Premium Wedding Catering Experience', 'catering')">
+    <img src="https://desirecaterers.com/wp-content/uploads/2026/04/Gemini_Generated_Image_hmd6tmhmd6tmhmd6-768x419.png" alt="Premium Wedding Catering" class="gallery-item-img">
+    <div class="gallery-overlay">
+      <h4 class="h5 text-white mb-1" style="font-weight: 500;">Premium Wedding Catering</h4>
+      <p class="small text-white-50 mb-0">Elegant dining experiences crafted for memorable celebrations</p>
+    </div>
+  </div>
+</div>
+
+<!-- Item 8 -->
+<div class="col-lg-4 col-md-6 gallery-card reveal" data-category="catering">
+  <div class="gallery-item" onclick="openLightbox(this, 'Elegant Outdoor Reception', 'catering')">
+    <img src="https://images.squarespace-cdn.com/content/v1/5a5e0a5ccd39c3f02b91dcb1/e08cdb96-b515-4a39-8361-53727338b63e/SneakPreviews_95.jpg" alt="Elegant Outdoor Reception" class="gallery-item-img">
+    <div class="gallery-overlay">
+      <h4 class="h5 text-white mb-1" style="font-weight: 500;">Elegant Outdoor Reception</h4>
+      <p class="small text-white-50 mb-0">Beautiful outdoor setups designed for unforgettable occasions</p>
+    </div>
+  </div>
+</div>
+
+<!-- Item 9 -->
+<div class="col-lg-4 col-md-6 gallery-card reveal" data-category="social">
+  <div class="gallery-item" onclick="openLightbox(this, 'Corporate Event Experience', 'social')">
+    <img src="https://www.chennaiconventioncentre.com/wp-content/uploads/2019/02/chennaiCC-820x410.jpg" alt="Corporate Event Experience" class="gallery-item-img">
+    <div class="gallery-overlay">
+      <h4 class="h5 text-white mb-1" style="font-weight: 500;">Corporate Event Experience</h4>
+      <p class="small text-white-50 mb-0">Professional event planning with stylish décor and seamless execution</p>
+    </div>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Section 3: Social Media Hub - Guest Moments
+       ========================================================================== */ -->
+  <section class="bg-light-subtle py-5 border-top border-bottom" style="border-color: var(--border-color) !important;">
+    <div class="container py-4">
+      <div class="row text-center mb-5 justify-content-center reveal">
+        <div class="col-lg-6">
+          <span class="section-tag">Social Feed</span>
+          <h2 class="section-title mx-auto">#PartyHallMoments</h2>
+          <p class="mb-0">See recent celebrations shared by our guests on Instagram and Facebook. Tag your photos to get featured!</p>
+        </div>
+      </div>
+      
+      <div class="row g-4">
+        <!-- Social Card 1 -->
+        <div class="col-sm-6 col-lg-3 reveal">
+          <div class="glass-card p-0 overflow-hidden h-100 position-relative hover-lift">
+            <img src="https://us.images.westend61.de/0001937259pw/group-of-friends-making-party-at-home-on-new-year-evening-young-women-and-men-celebrating-in-the-apartment-drinking-and-eating-dancing-and-having-fun-concept-about-holidays-and-parties-DMDF09341.jpg" alt="Guest Post 1" class="w-100" style="height: 240px; object-fit: cover;">
+            <div class="p-3 text-start">
+              <span class="fw-semibold text-primary small d-block mb-1">@sarah_celebrates</span>
+              <p class="small text-muted mb-0">"The boho decor at Sapphire Hall was a dream come true! 🌸✨ #PartyHallMoments"</p>
+            </div>
+          </div>
+        </div>
+        <!-- Social Card 2 -->
+        <div class="col-sm-6 col-lg-3 reveal">
+          <div class="glass-card p-0 overflow-hidden h-100 position-relative hover-lift">
+            <img src="https://cdn0.weddingwire.in/article/9179/3_2/1280/jpg/79719-wedding-events-gautam-khullar-lead-image.jpeg" alt="Guest Post 2" class="w-100" style="height: 240px; object-fit: cover;">
+            <div class="p-3 text-start">
+              <span class="fw-semibold text-primary small d-block mb-1">@dave_and_claire</span>
+              <p class="small text-muted mb-0">"An unforgettable reception! Huge thanks to Samantha and the crew for making it seamless!"</p>
+            </div>
+          </div>
+        </div>
+        <!-- Social Card 3 -->
+        <div class="col-sm-6 col-lg-3 reveal">
+          <div class="glass-card p-0 overflow-hidden h-100 position-relative hover-lift">
+            <img src="https://food.fnr.sndimg.com/content/dam/images/food/fullset/2021/07/21/0/FN_friends-dinner-party-getty_s4x3.jpg.rend.hgtvcom.616.462.85.suffix/1626900373228.webp" alt="Guest Post 3" class="w-100" style="height: 240px; object-fit: cover;">
+            <div class="p-3 text-start">
+              <span class="fw-semibold text-primary small d-block mb-1">@metropolis_galas</span>
+              <p class="small text-muted mb-0">"Five-star catering spreads that had our corporate guests talking all night long. 🥂🍽️"</p>
+            </div>
+          </div>
+        </div>
+        <!-- Social Card 4 -->
+        <div class="col-sm-6 col-lg-3 reveal">
+          <div class="glass-card p-0 overflow-hidden h-100 position-relative hover-lift">
+            <img src="https://topdancefloor.com/wp-content/uploads/2023/06/LED-Starlit-Dance-Floor-for-Wedding.jpg" alt="Guest Post 4" class="w-100" style="height: 240px; object-fit: cover;">
+            <div class="p-3 text-start">
+              <span class="fw-semibold text-primary small d-block mb-1">@party_hall_bride</span>
+              <p class="small text-muted mb-0">"Dancing under the custom ambient lights in the Grand Ballroom. Absolute magic. 💕"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-5 reveal">
+        <a href="contact.html?subject=Share%20Photos" class="btn-premium-outline">Submit Your Event Photos</a>
       </div>
     </div>
   </section>
