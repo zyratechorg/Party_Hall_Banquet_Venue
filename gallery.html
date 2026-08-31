@@ -315,6 +315,206 @@
   </section>
 
   <!-- ==========================================================================
+       Interactive Space: 3D Tour & Venue Planner
+       ========================================================================== */ -->
+  <section class="py-5" id="interactiveSpace">
+    <div class="container py-4">
+      <div class="row text-center mb-5 justify-content-center reveal">
+        <div class="col-lg-8">
+          <span class="section-tag">Immersive Preview</span>
+          <h2 class="section-title mx-auto">Virtual Tour & Space Planner</h2>
+          <p class="mb-0">Step inside our luxury banquet spaces in 3D or design your customized floor seating arrangement dynamically below.</p>
+        </div>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="d-flex justify-content-center gap-3 mb-5 reveal">
+        <button class="filter-btn active" id="btn3DTour" onclick="switchInteractiveTab('tour')">3D Virtual Tour</button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="row justify-content-center reveal">
+        <div class="col-lg-10">
+          
+          <!-- Tab 1: Virtual Tour Container -->
+          <div id="interactiveTourContainer" class="glass-card p-0 overflow-hidden position-relative" style="height: 500px; border-radius: 20px;">
+            <!-- Initial Cover View -->
+            <div id="tourCoverView" class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-center p-4 position-absolute top-0 start-0" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.65)), url('assets/images/banquet_hall_360.jpg') no-repeat center center / cover; z-index: 10; transition: var(--transition-smooth); border-radius: 20px;">
+              <h3 class="text-white mb-3" style="font-weight: 600;">Grand Imperial Ballroom 3D Walkthrough</h3>
+              <p class="text-white-50 mb-4 mx-auto" style="max-width: 500px;">Experience our flagship hall layout in a fully interactive panoramic simulation.</p>
+              <button class="btn-premium-primary pulse-button" onclick="start3DTour()">
+                <i class="bi bi-play-circle-fill me-2"></i> Launch 3D Walkthrough
+              </button>
+            </div>
+
+            <!-- Loader Screen -->
+            <div id="tourLoader" class="w-100 h-100 d-none flex-column align-items-center justify-content-center text-center position-absolute top-0 start-0 bg-dark" style="z-index: 9; transition: var(--transition-fast); border-radius: 20px;">
+              <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;"></div>
+              <h4 class="text-white mb-2" style="font-weight: 500;">Loading 3D Environments...</h4>
+              <div class="progress w-50 mx-auto" style="height: 6px; background-color: rgba(255,255,255,0.1);">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" id="tourProgressBar" role="progressbar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Interactive Panoramic Frame -->
+            <div id="tourActiveFrame" class="w-100 h-100 position-absolute top-0 start-0 d-none" style="z-index: 8; border-radius: 20px; overflow: hidden;">
+              <!-- Infinite 360 Drag-and-Scroll Panorama Div -->
+              <div id="tourPanoramicDiv" class="w-100 h-100" style="background-image: url('assets/images/banquet_hall_360.jpg'); background-size: auto 100%; background-position: center center; background-repeat: repeat-x; cursor: grab; transition: background-position 0.1s ease-out;"></div>
+              
+              <!-- Panoramic Screen controls -->
+              <div class="position-absolute bottom-0 start-50 translate-middle-x mb-4 d-flex gap-2 p-2 rounded-5" style="background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
+                <button class="btn btn-sm btn-dark text-white rounded-circle" onclick="panTour('left')" title="Pan Left"><i class="bi bi-arrow-left"></i></button>
+                <button class="btn btn-sm btn-dark text-white rounded-circle" onclick="panTour('right')" title="Pan Right"><i class="bi bi-arrow-right"></i></button>
+                <button class="btn btn-sm btn-dark text-white rounded-circle" onclick="zoomTour('in')" title="Zoom In"><i class="bi bi-zoom-in"></i></button>
+                <button class="btn btn-sm btn-dark text-white rounded-circle" onclick="zoomTour('out')" title="Zoom Out"><i class="bi bi-zoom-out"></i></button>
+                <button class="btn btn-sm btn-dark text-white rounded-circle" onclick="toggleTourFullscreen()" title="Toggle Fullscreen"><i class="bi bi-fullscreen"></i></button>
+              </div>
+
+              <!-- Compass/Minimap HUD -->
+              <div class="position-absolute top-0 end-0 m-3 p-2 rounded-3 text-white text-center" style="background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.1); width: 100px; font-size: 0.8rem;">
+                <div class="mb-1" style="font-weight: 500;">Active Area</div>
+                <div class="text-primary font-monospace" id="tourDirectionHUD">NORTH-EAST</div>
+              </div>
+
+              <!-- HUD Reset Button -->
+              <button class="btn btn-sm btn-outline-light position-absolute top-0 start-0 m-3" onclick="reset3DTour()" style="border-radius: 20px;">
+                <i class="bi bi-arrow-clockwise me-1"></i> Reset View
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab 2: Seating Planner Container -->
+          <div id="interactivePlannerContainer" class="glass-card p-4 d-none" style="border-radius: 20px; min-height: 500px;">
+            <div class="row g-4 align-items-center">
+              <!-- Seating Controls / Layout Details -->
+              <div class="col-md-5 order-2 order-md-1 text-start">
+                <h3 class="h4 mb-3" style="font-weight:600;">Seating & Stage Configurator</h3>
+                <p class="text-muted small mb-4">Choose a layout archetype below. The floor map updates dynamically showing table placement, capacity, and layouts.</p>
+                
+                <!-- Archetype Selectors -->
+                <div class="d-flex flex-column gap-2 mb-4">
+                  <button class="btn btn-outline-primary text-start active p-3 w-100 rounded-3 planner-type-btn" id="btnArchetypeBanquet" onclick="changePlannerLayout('banquet')" style="border-color: var(--border-color); color: var(--text-main); background: transparent;">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <strong class="d-block mb-1">Imperial Banquet (Rounds)</strong>
+                        <span class="text-muted small">Ideal for Weddings, Galas & Awards.</span>
+                      </div>
+                      <i class="bi bi-check-circle-fill text-primary"></i>
+                    </div>
+                  </button>
+
+                  <button class="btn btn-outline-primary text-start p-3 w-100 rounded-3 planner-type-btn" id="btnArchetypeTheater" onclick="changePlannerLayout('theater')" style="border-color: var(--border-color); color: var(--text-main); background: transparent;">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <strong class="d-block mb-1">Theater / Seminar (Rows)</strong>
+                        <span class="text-muted small">Optimized for Conferences & Shows.</span>
+                      </div>
+                      <i class="bi bi-circle text-muted"></i>
+                    </div>
+                  </button>
+
+                  <button class="btn btn-outline-primary text-start p-3 w-100 rounded-3 planner-type-btn" id="btnArchetypeLounge" onclick="changePlannerLayout('lounge')" style="border-color: var(--border-color); color: var(--text-main); background: transparent;">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <strong class="d-block mb-1">Cocktail Lounge (High-Tops & Bar)</strong>
+                        <span class="text-muted small">Perfect for Receptions & Mixers.</span>
+                      </div>
+                      <i class="bi bi-circle text-muted"></i>
+                    </div>
+                  </button>
+                </div>
+
+                <!-- Stats Summary -->
+                <div class="glass-card p-3 mb-4 bg-light bg-opacity-10 border border-white border-opacity-10" style="border-radius: 12px;">
+                  <div class="row text-center">
+                    <div class="col-6 border-end" style="border-color: var(--border-color) !important;">
+                      <div class="text-muted small">Max Capacity</div>
+                      <div class="h4 mb-0 text-primary font-monospace" id="plannerCapacityText">250 Guests</div>
+                    </div>
+                    <div class="col-6">
+                      <div class="text-muted small">Table Setup</div>
+                      <div class="h4 mb-0 text-primary" id="plannerSetupText">25 Rounds</div>
+                    </div>
+                  </div>
+                </div>
+
+                <a href="booking.html" class="btn-premium-primary w-100 justify-content-center">
+                  <i class="bi bi-calendar-check me-2"></i> Book Custom Setup
+                </a>
+              </div>
+
+              <!-- Live Dynamic SVG Floor Map -->
+              <div class="col-md-7 order-1 order-md-2 text-center">
+                <div class="p-3 rounded-4 shadow-inner border border-white border-opacity-10 d-flex align-items-center justify-content-center" style="min-height: 400px; background-color: #0b0f19 !important;">
+                  <svg id="plannerSVG" viewBox="0 0 400 400" width="100%" height="380" style="max-width: 380px;">
+                    <defs>
+                      <!-- Stage Wood Texture Gradient -->
+                      <linearGradient id="stageWood" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#808756"></stop>
+                        <stop offset="100%" stop-color="#4e5433"></stop>
+                      </linearGradient>
+                      <!-- Spotlight Gradient Left -->
+                      <linearGradient id="spotlightLeft" x1="50%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.2"></stop>
+                        <stop offset="100%" stop-color="var(--primary)" stop-opacity="0"></stop>
+                      </linearGradient>
+                      <!-- Spotlight Gradient Right -->
+                      <linearGradient id="spotlightRight" x1="50%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.2"></stop>
+                        <stop offset="100%" stop-color="var(--primary)" stop-opacity="0"></stop>
+                      </linearGradient>
+                      <!-- Golden Table Gradient -->
+                      <radialGradient id="tableGold" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FFF7EB"></stop>
+                        <stop offset="85%" stop-color="#F9F0E0"></stop>
+                        <stop offset="100%" stop-color="#e8dcbf"></stop>
+                      </radialGradient>
+                      <!-- Couch Velvet Gradient -->
+                      <linearGradient id="couchVelvet" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#b4bd8a"></stop>
+                        <stop offset="100%" stop-color="#737b4b"></stop>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Outer Hall Perimeter -->
+                    <circle cx="200" cy="200" r="185" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3" stroke-dasharray="6, 4"></circle>
+                    <circle cx="200" cy="200" r="175" fill="rgba(162, 171, 115, 0.03)" stroke="var(--primary)" stroke-width="2"></circle>
+                    
+                    <!-- Spotlights/Light beams radiating out -->
+                    <polygon points="110,30 20,220 220,220" fill="url(#spotlightLeft)" opacity="0.6" pointer-events="none"></polygon>
+                    <polygon points="290,30 180,220 380,220" fill="url(#spotlightRight)" opacity="0.6" pointer-events="none"></polygon>
+
+                    <!-- Main Stage with steps and lights -->
+                    <rect x="110" y="30" width="180" height="40" rx="4" fill="url(#stageWood)" stroke="var(--primary)" stroke-width="2" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));"></rect>
+                    <!-- Stage step lines -->
+                    <rect x="130" y="70" width="140" height="6" rx="1" fill="#4a522f" stroke="var(--primary)" stroke-width="1"></rect>
+                    <text x="200" y="55" fill="#FFF7EB" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="1">MAIN STAGE</text>
+                    
+                    <!-- Exits -->
+                    <line x1="50" y1="365" x2="90" y2="365" stroke="#ef4444" stroke-width="3"></line>
+                    <text x="70" y="380" fill="#ef4444" font-size="8" text-anchor="middle">EMERGENCY EXIT</text>
+                    <line x1="310" y1="365" x2="350" y2="365" stroke="#ef4444" stroke-width="3"></line>
+                    <text x="330" y="390" fill="#ef4444" font-size="8" text-anchor="middle">EMERGENCY EXIT</text>
+                    
+                    <line x1="170" y1="20" x2="230" y2="20" stroke="#10b981" stroke-width="3"></line>
+                    <text x="200" y="15" fill="#10b981" font-size="8" text-anchor="middle">MAIN ENTRANCE</text>
+
+                    <!-- Seating Layout Elements (Dynamic Container) -->
+                    <g id="plannerSVGDynamicGroup">
+                      <!-- Rendered dynamically by script on load -->
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
        Section 3: Social Media Hub - Guest Moments
        ========================================================================== */ -->
   <section class="bg-light-subtle py-5 border-top border-bottom" style="border-color: var(--border-color) !important;">
@@ -521,6 +721,326 @@
 
       modal.show();
     }
+
+    // Switch between 3D Tour and Seating Planner Tabs
+    function switchInteractiveTab(tab) {
+      const btnTour = document.getElementById('btn3DTour');
+      const btnPlanner = document.getElementById('btnPlanner');
+      const tourContainer = document.getElementById('interactiveTourContainer');
+      const plannerContainer = document.getElementById('interactivePlannerContainer');
+
+      if (tab === 'tour') {
+        btnTour.classList.add('active');
+        btnPlanner.classList.remove('active');
+        tourContainer.classList.remove('d-none');
+        plannerContainer.classList.add('d-none');
+      } else {
+        btnTour.classList.remove('active');
+        btnPlanner.classList.add('active');
+        tourContainer.classList.add('d-none');
+        plannerContainer.classList.remove('d-none');
+      }
+    }
+
+    // Start 3D Tour Loading Animation
+    function start3DTour() {
+      const loader = document.getElementById('tourLoader');
+      const cover = document.getElementById('tourCoverView');
+      const activeFrame = document.getElementById('tourActiveFrame');
+      const progressBar = document.getElementById('tourProgressBar');
+
+      cover.style.opacity = '0';
+      setTimeout(() => {
+        cover.classList.add('d-none');
+        loader.classList.remove('d-none');
+        loader.classList.add('d-flex');
+
+        let width = 0;
+        const interval = setInterval(() => {
+          if (width >= 100) {
+            clearInterval(interval);
+            loader.classList.remove('d-flex');
+            loader.classList.add('d-none');
+            activeFrame.classList.remove('d-none');
+          } else {
+            width += 10;
+            progressBar.style.width = width + '%';
+          }
+        }, 120);
+      }, 400);
+    }
+
+    // Reset Tour View & State
+    let tourZoomLevel = 100; // in percent
+    let tourPanX = 0;
+
+    function reset3DTour() {
+      const div = document.getElementById('tourPanoramicDiv');
+      const hud = document.getElementById('tourDirectionHUD');
+      tourZoomLevel = 100;
+      tourPanX = 0;
+      if (div) {
+        div.style.backgroundPosition = `center center`;
+        div.style.backgroundSize = `auto 100%`;
+      }
+      if (hud) hud.textContent = 'NORTH-EAST';
+    }
+
+    // Pan & Zoom Controls for 3D Walkthrough Simulation (via buttons)
+    function panTour(dir) {
+      const div = document.getElementById('tourPanoramicDiv');
+      const hud = document.getElementById('tourDirectionHUD');
+      if (!div) return;
+      
+      if (dir === 'left') {
+        tourPanX += 80;
+      } else {
+        tourPanX -= 80;
+      }
+      div.style.backgroundPosition = `${tourPanX}px center`;
+      updateTourHUD(hud);
+    }
+
+    function zoomTour(dir) {
+      const div = document.getElementById('tourPanoramicDiv');
+      if (!div) return;
+      
+      if (dir === 'in') {
+        tourZoomLevel = Math.min(220, tourZoomLevel + 20);
+      } else {
+        tourZoomLevel = Math.max(100, tourZoomLevel - 20);
+      }
+      div.style.backgroundSize = `auto ${tourZoomLevel}%`;
+    }
+
+    function updateTourHUD(hud) {
+      if (!hud) return;
+      const pos = Math.round(tourPanX) % 1200;
+      if (pos > 300 || pos < -900) {
+        hud.textContent = 'WEST-WING';
+      } else if (pos < -300 || pos > 900) {
+        hud.textContent = 'EAST-WING';
+      } else {
+        hud.textContent = 'NORTH-EAST';
+      }
+    }
+
+    function toggleTourFullscreen() {
+      const container = document.getElementById('interactiveTourContainer');
+      if (!document.fullscreenElement) {
+        container.requestFullscreen().catch(err => {
+          console.warn(`Fullscreen error: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // Initialize dragging and wheel zooming for panoramic tour
+    function init3DDragging() {
+      const div = document.getElementById('tourPanoramicDiv');
+      const hud = document.getElementById('tourDirectionHUD');
+      if (!div) return;
+
+      let isDragging = false;
+      let startX = 0;
+
+      // Mouse drag
+      div.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        div.style.cursor = 'grabbing';
+        e.preventDefault();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          div.style.cursor = 'grab';
+        }
+      });
+
+      div.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.clientX - startX;
+        startX = e.clientX;
+        tourPanX += deltaX * 0.45; // drag sensitivity
+        div.style.backgroundPosition = `${tourPanX}px center`;
+        updateTourHUD(hud);
+      });
+
+      // Mobile Touch Drag
+      div.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+
+      div.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.touches[0].clientX - startX;
+        startX = e.touches[0].clientX;
+        tourPanX += deltaX * 0.45;
+        div.style.backgroundPosition = `${tourPanX}px center`;
+        updateTourHUD(hud);
+      }, { passive: true });
+
+      div.addEventListener('touchend', () => {
+        isDragging = false;
+      });
+
+      // Wheel Zoom
+      div.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (e.deltaY < 0) {
+          tourZoomLevel = Math.min(220, tourZoomLevel + 10);
+        } else {
+          tourZoomLevel = Math.max(100, tourZoomLevel - 10);
+        }
+        div.style.backgroundSize = `auto ${tourZoomLevel}%`;
+      }, { passive: false });
+    }
+
+    // Helper to generate a round banquet table with individual chairs
+    function drawBanquetTable(cx, cy, label) {
+      let html = '';
+      const numChairs = 8; // More chairs for premium look
+      const dist = 22;
+      for (let i = 0; i < numChairs; i++) {
+        const angle = (i * 2 * Math.PI) / numChairs;
+        const x = cx + dist * Math.cos(angle);
+        const y = cy + dist * Math.sin(angle);
+        // Draw tiny circle chairs
+        html += `<circle cx="${x}" cy="${y}" r="2.8" fill="#FFF7EB" stroke="var(--primary)" stroke-width="0.75" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));"></circle>`;
+      }
+      
+      // Draw main table circle with drop shadow and gold gradient
+      html += `
+        <circle cx="${cx}" cy="${cy}" r="15" fill="url(#tableGold)" stroke="var(--primary)" stroke-width="1.5" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));"></circle>
+        <!-- Centerpiece decoration -->
+        <circle cx="${cx}" cy="${cy}" r="3" fill="var(--primary)" opacity="0.6"></circle>
+        <text x="${cx}" y="${cy + 3}" fill="#1b2614" font-size="8" font-weight="700" text-anchor="middle">${label}</text>
+      `;
+      return html;
+    }
+
+    // Helper to generate theater rows with individual styled seats
+    function drawTheaterRows() {
+      let html = '';
+      const rows = [
+        { y: 115, count: 12 },
+        { y: 145, count: 12 },
+        { y: 175, count: 12 },
+        { y: 205, count: 12 },
+        { y: 235, count: 12 },
+        { y: 265, count: 12 },
+        { y: 295, count: 10 },
+        { y: 325, count: 10 }
+      ];
+      
+      rows.forEach((row, rowIndex) => {
+        const startX = 65;
+        const endX = 335;
+        const width = endX - startX;
+        const step = width / (row.count - 1);
+        
+        for (let i = 0; i < row.count; i++) {
+          const x = startX + i * step;
+          // Skip center aisle
+          if (Math.abs(x - 200) < 18) continue;
+          
+          // Draw detailed individual chair
+          html += `
+            <g style="filter: drop-shadow(0 1px 3px rgba(0,0,0,0.25));">
+              <!-- Chair backrest -->
+              <rect x="${x - 5.5}" y="${row.y - 6}" width="11" height="3" rx="1" fill="url(#couchVelvet)" stroke="#4e5433" stroke-width="0.5"></rect>
+              <!-- Chair cushion -->
+              <rect x="${x - 6.5}" y="${row.y - 3}" width="13" height="9" rx="1.5" fill="url(#stageWood)" stroke="#4e5433" stroke-width="0.5"></rect>
+              <!-- Chair armrests -->
+              <rect x="${x - 7.5}" y="${row.y - 4}" width="1.5" height="9" rx="0.5" fill="var(--primary)"></rect>
+              <rect x="${x + 6}" y="${row.y - 4}" width="1.5" height="9" rx="0.5" fill="var(--primary)"></rect>
+            </g>
+          `;
+        }
+      });
+      
+      // Center Aisle Divider line
+      html += `<line x1="200" y1="90" x2="200" y2="340" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-dasharray="4, 4"></line>`;
+      return html;
+    }
+
+    // Helper to generate dynamic cocktail lounge setup
+    function drawLoungeLayout() {
+      let html = `
+        <!-- Circular Central Bar -->
+        <circle cx="200" cy="210" r="32" fill="url(#stageWood)" stroke="var(--primary)" stroke-width="3" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));"></circle>
+        <circle cx="200" cy="210" r="24" fill="#0b0f19" stroke="var(--primary)" stroke-width="1.5"></circle>
+        <text x="200" y="214" fill="var(--primary)" font-size="9" text-anchor="middle" font-weight="700" letter-spacing="1">BAR</text>
+      `;
+      
+      // Bar stools
+      const numStools = 10;
+      const stoolDist = 40;
+      for (let i = 0; i < numStools; i++) {
+        const angle = (i * 2 * Math.PI) / numStools;
+        const x = 200 + stoolDist * Math.cos(angle);
+        const y = 210 + stoolDist * Math.sin(angle);
+        html += `<circle cx="${x}" cy="${y}" r="3.5" fill="#FFF7EB" stroke="var(--primary)" stroke-width="1" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));"></circle>`;
+      }
+
+      // High top standing tables
+      const tables = [
+        { x: 100, y: 130, label: "H1" },
+        { x: 300, y: 130, label: "H2" },
+        { x: 100, y: 290, label: "H3" },
+        { x: 300, y: 290, label: "H4" }
+      ];
+      tables.forEach(t => {
+        html += `
+          <!-- Stools around high tops -->
+          <circle cx="${t.x - 12}" cy="${t.y}" r="3" fill="#FFF7EB" stroke="var(--primary)" stroke-width="0.75"></circle>
+          <circle cx="${t.x + 12}" cy="${t.y}" r="3" fill="#FFF7EB" stroke="var(--primary)" stroke-width="0.75"></circle>
+          <circle cx="${t.x}" cy="${t.y - 12}" r="3" fill="#FFF7EB" stroke="var(--primary)" stroke-width="0.75"></circle>
+          <circle cx="${t.x}" cy="${t.y + 12}" r="3" fill="#FFF7EB" stroke="var(--primary)" stroke-width="0.75"></circle>
+          <!-- Table base -->
+          <circle cx="${t.x}" cy="${t.y}" r="8.5" fill="url(#tableGold)" stroke="var(--primary)" stroke-width="1.5" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));"></circle>
+          <text x="${t.x}" y="${t.y + 2.5}" fill="#1b2614" font-size="6" font-weight="700" text-anchor="middle">${t.label}</text>
+        `;
+      });
+
+      // VIP Corner lounge setups (gorgeous curved sofas)
+      const sofaSetups = [
+        // Top-left curved sofa
+        { path: "M 60,150 A 90,90 0 0,1 150,60", tx: 92, ty: 92, label: "VIP L1" },
+        // Top-right curved sofa
+        { path: "M 250,60 A 90,90 0 0,1 340,150", tx: 308, ty: 92, label: "VIP L2" },
+        // Bottom-left curved sofa
+        { path: "M 60,270 A 90,90 0 0,0 150,360", tx: 92, ty: 328, label: "VIP L3" },
+        // Bottom-right curved sofa
+        { path: "M 250,360 A 90,90 0 0,0 340,270", tx: 308, ty: 328, label: "VIP L4" }
+      ];
+      sofaSetups.forEach(s => {
+        html += `
+          <!-- Sofa base -->
+          <path d="${s.path}" fill="none" stroke="rgba(162, 171, 115, 0.25)" stroke-width="14" stroke-linecap="round" style="filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));"></path>
+          <path d="${s.path}" fill="none" stroke="url(#couchVelvet)" stroke-width="6" stroke-linecap="round"></path>
+          <!-- Sofa cushions line segment styling -->
+          <path d="${s.path}" fill="none" stroke="#FFF7EB" stroke-width="1.5" stroke-dasharray="2, 14" stroke-linecap="round" opacity="0.3"></path>
+          <!-- VIP table -->
+          <circle cx="${s.tx}" cy="${s.ty}" r="7" fill="url(#tableGold)" stroke="var(--primary)" stroke-width="1" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));"></circle>
+          <text x="${s.tx}" y="${s.ty + 2}" fill="#1b2614" font-size="5" font-weight="700" text-anchor="middle">${s.label}</text>
+        `;
+      });
+
+      return html;
+    }
+
+    // Change Layout Seating Styles in 2D Planner
+    
+
+    // Initialize Seating Planner on Page Load
+    document.addEventListener("DOMContentLoaded", () => {
+      changePlannerLayout('banquet');
+    });
   </script>
 </body>
 </html>
